@@ -1,0 +1,20 @@
+env,agent,policy,seeds,train_reward,test_n,test_positives,test_lift,verdict
+activity,double_dqn,country = USA AND outreach_depth = 2,1,0.6121969506156455,84,9,5.581797235023041,confirmed
+activity,double_dqn,education = Unknown AND outreach_depth = 2,2,0.6398579659478721,92,5,2.831346423562412,confirmed
+activity,dqn,country = USA AND outreach_depth = 2,1,0.6121969506156455,84,9,5.581797235023041,confirmed
+activity,dqn,education = B11 AND outreach_depth = 2,1,0.5870746399310148,4,2,26.048387096774192,untestable
+activity,dqn,education = Unknown AND outreach_depth = 2,1,0.6398579659478721,92,5,2.831346423562412,confirmed
+activity,exhaustive,outreach_depth = 2,1,0.6441911641890762,140,13,4.837557603686636,confirmed
+activity,greedy,outreach_depth = 2,1,0.6441911641890762,140,13,4.837557603686636,confirmed
+activity,q_learning,country = Germany,1,0.4497715947116129,2,1,26.048387096774192,untestable
+activity,q_learning,education = B12,2,0.5013253875655652,0,0,,untestable
+activity,q_learning,education = Unknown,1,0.46966427486513374,615,14,1.1859428271702073,consistent (CI includes base)
+activity,q_learning,outreach_depth = 2,1,0.6441911641890762,140,13,4.837557603686636,confirmed
+targeting,double_dqn,country = India,3,0.6081656675097542,12,0,0.0,untestable
+targeting,dqn,country = India,3,0.6081656675097542,12,0,0.0,untestable
+targeting,exhaustive,country = India,1,0.6081656675097542,12,0,0.0,untestable
+targeting,greedy,country = India,1,0.6081656675097542,12,0,0.0,untestable
+targeting,q_learning,country = Germany,1,0.4497715947116129,2,1,26.048387096774192,untestable
+targeting,q_learning,country = United Arab Emirates,2,0.5063374042035877,20,1,2.6048387096774195,untestable
+targeting,q_learning,country = United Arab Emirates AND education = Unknown,1,0.5174644130385847,20,1,2.6048387096774195,untestable
+targeting,q_learning,education = B15,1,0.49539690903504296,0,0,,untestable

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "dataset": "outreach_first_call",
+  "seed": 42,
+  "workflows": {
+    "targeting": {
+      "description": "Who to contact — pre-contact attributes only (methodology §08 targeting agent).",
+      "features": [
+        "country",
+        "education"
+      ]
+    },
+    "activity": {
+      "description": "Which recorded sales activities co-occur with the outcome — association only (§08 activity agent).",
+      "features": [
+        "country",
+        "education",
+        "outreach_depth"
+      ]
+    }
+  },
+  "segment_env": {
+    "max_conditions": 3,
+    "max_steps": 6,
+    "min_conditions_to_stop": 1,
+    "reward_mode": "terminal",
+    "invalid_action": "raise",
+    "exclude_values": []
+  },
+  "feature_env": {
+    "dataset": "all_subscribed",
+    "features": [
+      "country",
+      "education",
+      "outreach_depth",
+      "first_call",
+      "demo",
+      "is_inbound"
+    ],
+    "max_steps": 8,
+    "cv_folds": 5,
+    "cv_repeats": 2,
+    "size_penalty": 0.002
+  },
+  "reward": {
+    "targeting": {
+      "w_conversion": 0.7,
+      "w_coverage": 0.3,
+      "w_complexity": 0.005,
+      "min_support": 30,
+      "conversion_scale": "lift",
+      "prior_strength": 0,
+      "infeasible_reward": -1.0,
+      "status": "tuned in Step 06 (scripts/tune_reward.py)",
+      "dev_score": 1.1397,
+      "dev_lift10": 1.1598
+    },
+    "activity": {
+      "w_conversion": 0.7,
+      "w_coverage": 0.3,
+      "w_complexity": 0.005,
+      "min_support": 50,
+      "conversion_scale": "lift",
+      "prior_strength": 0,
+      "infeasible_reward": -1.0,
+      "status": "tuned in Step 06 (scripts/tune_reward.py)",
+      "dev_score": 5.3591,
+      "dev_lift10": 5.7562
+    }
+  },
+  "reward_initial": {
+    "w_conversion": 0.7,
+    "w_coverage": 0.3,
+    "w_complexity": 0.005,
+    "min_support": 50,
+    "conversion_scale": "raw",
+    "prior_strength": 0,
+    "infeasible_reward": -1.0,
+    "status": "Methodology §06 initial values — tuned in Step 06."
+  }
+}

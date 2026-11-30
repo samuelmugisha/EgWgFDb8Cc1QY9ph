@@ -1,0 +1,21 @@
+rank,segment,shortlisted,step08_confidence,train_lift,val_lift,val_n,test_n,test_positives,test_rate,test_ci_low,test_ci_high,test_lift,test_coverage,verdict,p_if_train_rate_held
+1,outreach_depth = 2,True,high,8.5486443381,7.4235714286,100,140,13,0.09285714285714286,0.055069647850878777,0.1523918931775859,4.837557603686636,0.08668730650154799,confirmed,1.3190605589629326e-13
+2,education = Unknown AND outreach_depth = 2,True,untested,12.1236658079,0.0,1,92,5,0.05434782608695652,0.023434718368504144,0.12098691065271419,2.831346423562412,0.05696594427244582,confirmed,4.171124222668617e-22
+3,country = Canada AND outreach_depth = 2,True,untested,8.4057416268,0.0,3,2,0,0.0,0.0,0.6576280471103807,0.0,0.001238390092879257,untestable,0.4096
+4,country = USA AND outreach_depth = 2,True,high,6.8986515876,7.5810234542,67,84,9,0.10714285714285714,0.05739956319523237,0.1912480024228802,5.581797235023041,0.05201238390092879,confirmed,3.3921715515891005e-05
+5,education = B11 AND outreach_depth = 2,True,untested,5.6038277512,9.7678571429,8,4,2,0.5,0.15003570882017148,0.8499642911798285,26.048387096774192,0.002476780185758514,untestable,0.9546572799999999
+6,country = South Africa AND education = B12,False,untested,2.6235148648,,0,0,0,,0.0,,,0.0,untestable,
+7,country = South Africa,False,untested,2.5106755158,0.0,1,0,0,,0.0,,,0.0,untestable,
+8,education = B12,False,untested,2.5106755158,,0,0,0,,0.0,,,0.0,untestable,
+9,education = B15,False,untested,2.4154429962,,0,0,0,,0.0,,,0.0,untestable,
+10,country = Saudi Arabia AND education = B11,False,low,2.2027624808,5.5816326531,7,0,0,,0.0,,,0.0,untestable,
+11,education = Unknown,False,low,1.6570458404,0.0,96,615,14,0.022764227642276424,0.013607622390312893,0.037845932121859535,1.1859428271702073,0.38080495356037153,consistent (CI includes base),7.808817146014558e-08
+12,country = Saudi Arabia,False,untested,1.9824862327,4.8839285714,8,1,0,0.0,0.0,0.7934567085261071,0.0,0.0006191950464396285,untestable,0.9150943396
+13,country = France AND education = B15,False,untested,2.0689237478,,0,0,0,,0.0,,,0.0,untestable,
+14,country = South Africa AND education = B12 AND outreach_depth = 1,False,low,2.0178392108,,0,0,0,,0.0,,,0.0,untestable,
+15,country = South Africa AND outreach_depth = 1,False,low,1.9228820715,0.0,1,0,0,,0.0,,,0.0,untestable,
+16,education = B12 AND outreach_depth = 1,False,low,1.9228820715,,0,0,0,,0.0,,,0.0,untestable,
+17,country = USA,False,low,0.6625055877,0.9521608643,1190,1289,16,0.012412723041117145,0.007654711992818075,0.020068405827648097,0.6466628294001351,0.7981424148606812,failed,9.264704535553547e-05
+18,country = Germany,False,low,1.7345181135,0.6511904762,60,2,1,0.5,0.09452865480086614,0.9054713451991339,26.048387096774192,0.001238390092879257,untestable,0.9944816326509388
+19,country = Canada AND education = Unknown,False,low,1.8364604054,0.0,5,18,0,0.0,0.0,0.1758845505823749,0.0,0.011145510835913313,untestable,0.2288912670524641
+20,country = USA AND education = B9 AND outreach_depth = 3,False,low,1.8531176426,,0,0,0,,0.0,,,0.0,untestable,

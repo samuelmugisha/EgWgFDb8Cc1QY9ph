@@ -1,0 +1,14 @@
+column,role,meaning,stored_types,non_null,missing_pct,distinct,range_or_top_values,data_issues,modelling_use
+ID,identifier,Row identifier.,number:11032,11032,0.0,11032,,,Exclude from modelling.
+Country,categorical (pre-contact),"Prospect country, free text.","empty:891, text:10141",10141,8.1,103,USA (6604); Canada (817); France (336); UK (329); Germany (282),5 whitespace variants; 103 raw → 93 trimmed/lower-cased,Targeting feature after normalisation (see country proposals).
+Education,categorical (pre-contact),"Education level, anonymised codes B1–B30.","empty:3603, text:7429",7429,32.7,30,B27 (1942); B11 (923); B10 (670); B9 (635); B1 (393),,Targeting feature; code meanings unknown.
+First Contact,date,Date of first outreach message.,"empty:715, datetime:10316, text:1",10317,6.5,346,2020-03-10 → 2022-04-21,invalid=1,Split/cohort key; not a feature.
+Last Contact,date,Date of most recent outreach.,"empty:310, datetime:10648, text:74",10722,2.8,450,2020-03-10 → 2022-04-23,"text_date=31, implausible=42, invalid=1",Audit only; post-hoc relative to first contact.
+Status,ordinal (activity),Outreach sequence reached: 1st / 2nd / 3rd message.,"empty:803, text:10229",10229,7.3,3,1st message (8500); 2nd message (908); 3rd message (821),,Activity feature; empty status is strongly associated with conversion (see findings).
+Stage,categorical (outcome-like),Prospect response / pipeline outcome.,"empty:10088, text:944",944,91.4,6,not interested (626); interested (141); declined/canceled call (65); subscribed already (46); did not join the call (38),,EXCLUDE — contains 'subscribed already' (target leakage).
+First Call,event date,Date of first sales call.,"empty:10591, datetime:441",441,96.0,242,2020-06-19 → 2022-04-28,,Secondary target; activity feature for the subscription target.
+Signed up for a demo,event date,Date prospect booked a demo.,"empty:10749, datetime:283",283,97.4,125,2021-08-31 → 2022-04-25,,Activity feature; only recorded from 2021-08-31.
+Filled in customer survey,event date,Date prospect completed survey.,"empty:10848, datetime:184",184,98.3,97,2021-09-01 → 2022-04-25,,Exclude — customer action; only recorded from 2021-09-01; always co-occurs with demo.
+Did sign up to the platform,event date / 'No',Date of platform sign-up; also contains explicit 'No'.,"datetime:295, empty:10609, text:127, excel_error:1",423,96.2,189,2020-07-07 → 2022-04-27,"explicit_no=127, excel_error=1",Exclude — 96% of subscribers; near-duplicate of target.
+Account Manager assigned,event date,Date an account manager was assigned.,"empty:10961, datetime:71",71,99.4,52,2020-11-11 → 2022-04-22,,EXCLUDE — post-outcome leakage (often after subscription).
+Subscribed,event date (target),Date of subscription.,"empty:10984, datetime:47, text:1",48,99.6,44,2020-09-15 → 2022-04-27,placeholder=1,PRIMARY TARGET: valid date = subscribed.

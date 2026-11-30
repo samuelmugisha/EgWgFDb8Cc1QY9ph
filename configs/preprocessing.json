@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "raw_file": "data/raw/SalesCRM.xlsx",
+  "processed_dir": "data/processed",
+  "report_dir": "reports/preprocessing",
+  "seed": 42,
+
+  "decisions": {
+    "placeholder_subscription_is_positive": {
+      "value": true,
+      "status": "provisional",
+      "rationale": "ID 7889 has Subscribed = 0000-00-00 but Stage 'subscribed already' and a first call; treated as a subscriber with an unknown date (flagged)."
+    },
+    "inbound_definition": {
+      "value": "missing_status_or_first_contact",
+      "status": "provisional",
+      "rationale": "Rows without an outreach Status or First Contact date convert ~15x more and hold most demos (EDA §5); treated as a separate, likely inbound population."
+    },
+    "first_call_window_days": {
+      "value": 180,
+      "status": "provisional",
+      "rationale": "Keeps 282 of 313 outreach first calls (p90 lag 91 days); contacts with < 180 days of follow-up before the observation end are censored."
+    },
+    "chronological_fractions": {
+      "value": [0.6, 0.2, 0.2],
+      "status": "default",
+      "rationale": "Methodology §03: chronological split when reliable dates exist. Split on whole days so a contact date never straddles two splits."
+    },
+    "random_fractions": {
+      "value": [0.6, 0.2, 0.2],
+      "status": "default",
+      "rationale": "Stratified split for the all-prospects dataset, where inbound rows have no dates."
+    },
+    "min_category_count": {
+      "value": 30,
+      "status": "default",
+      "rationale": "Country/education values with fewer training rows are pooled into 'Other' (fitted on the training split only)."
+    }
+  },
+
+  "country": {
+    "aliases": {
+      "usa": "USA", "us": "USA", "united states": "USA", "california": "USA", "philadelphia": "USA",
+      "uk": "UK", "england": "UK", "nottingham": "UK", "united kingdom": "UK",
+      "canada": "Canada",
+      "dubai": "United Arab Emirates",
+      "seoul": "South Korea", "korea": "South Korea",
+      "czechia (czech republic)": "Czechia",
+      "greek": "Greece", "vietnamese": "Vietnam"
+    },
+    "invalid": ["-", "full time", "chuang"],
+    "ambiguous": {"ca": "Canada or California (USA)? — mapped to Unknown until confirmed"},
+    "multi_pattern": "&| and ",
+    "status": "provisional — pending business confirmation (audit §8)"
+  }
+}

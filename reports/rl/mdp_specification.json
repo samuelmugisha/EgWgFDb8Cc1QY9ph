@@ -1,0 +1,188 @@
+{
+  "segment": [
+    {
+      "name": "targeting",
+      "data": {
+        "split": "train",
+        "rows": 4880,
+        "positives": 209,
+        "base_rate": 0.04282786885245902
+      },
+      "features": {
+        "country": [
+          "Australia",
+          "Canada",
+          "China",
+          "France",
+          "Germany",
+          "India",
+          "Italy",
+          "Saudi Arabia",
+          "Singapore",
+          "South Africa",
+          "Spain",
+          "Switzerland",
+          "UK",
+          "USA",
+          "United Arab Emirates",
+          "Unknown",
+          "Other"
+        ],
+        "education": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B16",
+          "B17",
+          "B19",
+          "B2",
+          "B20",
+          "B21",
+          "B23",
+          "B25",
+          "B26",
+          "B27",
+          "B28",
+          "B29",
+          "B30",
+          "B8",
+          "B9",
+          "Unknown",
+          "Other"
+        ]
+      },
+      "C": 41,
+      "n_actions": 83,
+      "obs_dim": 42,
+      "max_conditions": 3,
+      "max_steps": 6,
+      "min_conditions_to_stop": 1,
+      "reward_mode": "terminal",
+      "invalid_action": "raise",
+      "segments_by_k": {
+        "0": 1,
+        "1": 41,
+        "2": 408,
+        "3": 0
+      },
+      "segments_total": 449,
+      "feasible_segments": 74,
+      "reward": {
+        "w_conversion": 0.7,
+        "w_coverage": 0.3,
+        "w_complexity": 0.005,
+        "min_support": 30,
+        "conversion_scale": "lift",
+        "prior_strength": 0,
+        "infeasible_reward": -1.0
+      }
+    },
+    {
+      "name": "activity",
+      "data": {
+        "split": "train",
+        "rows": 4880,
+        "positives": 209,
+        "base_rate": 0.04282786885245902
+      },
+      "features": {
+        "country": [
+          "Australia",
+          "Canada",
+          "China",
+          "France",
+          "Germany",
+          "India",
+          "Italy",
+          "Saudi Arabia",
+          "Singapore",
+          "South Africa",
+          "Spain",
+          "Switzerland",
+          "UK",
+          "USA",
+          "United Arab Emirates",
+          "Unknown",
+          "Other"
+        ],
+        "education": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B16",
+          "B17",
+          "B19",
+          "B2",
+          "B20",
+          "B21",
+          "B23",
+          "B25",
+          "B26",
+          "B27",
+          "B28",
+          "B29",
+          "B30",
+          "B8",
+          "B9",
+          "Unknown",
+          "Other"
+        ],
+        "outreach_depth": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "C": 44,
+      "n_actions": 89,
+      "obs_dim": 45,
+      "max_conditions": 3,
+      "max_steps": 6,
+      "min_conditions_to_stop": 1,
+      "reward_mode": "terminal",
+      "invalid_action": "raise",
+      "segments_by_k": {
+        "0": 1,
+        "1": 44,
+        "2": 531,
+        "3": 1224
+      },
+      "segments_total": 1799,
+      "feasible_segments": 121,
+      "reward": {
+        "w_conversion": 0.7,
+        "w_coverage": 0.3,
+        "w_complexity": 0.005,
+        "min_support": 50,
+        "conversion_scale": "lift",
+        "prior_strength": 0,
+        "infeasible_reward": -1.0
+      }
+    }
+  ],
+  "feature": {
+    "name": "feature_selection",
+    "features": [
+      "country",
+      "education",
+      "outreach_depth",
+      "first_call",
+      "demo",
+      "is_inbound"
+    ],
+    "n": 6,
+    "n_actions": 13,
+    "obs_dim": 7,
+    "subsets": 64,
+    "max_steps": 8,
+    "size_penalty": 0.002
+  }
+}

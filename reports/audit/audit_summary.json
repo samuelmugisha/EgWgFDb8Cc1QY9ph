@@ -1,0 +1,1147 @@
+{
+  "generatedAt": "2026-11-30T12:49:37+00:00",
+  "raw": {
+    "path": "data/raw/SalesCRM.xlsx",
+    "file": "SalesCRM.xlsx",
+    "sha256": "dec7111d75fd1d11a31bce8582323a907ef1e60d7a56b2db03ad8c35d321e403",
+    "bytes": 608959,
+    "source": "SalesCRM.xlsx",
+    "snapshotAt": "2026-11-30T12:01:33+00:00"
+  },
+  "sheet": {
+    "sheets": [
+      "CRM"
+    ],
+    "sheet": "CRM",
+    "physicalRows": 11810,
+    "blankRows": 778,
+    "shortRows": 1,
+    "loaderWarnings": [
+      "Cell K355 is marked as a date but the serial value 6691845.0 is outside the limits for dates. The cell will be treated as an error."
+    ]
+  },
+  "shape": {
+    "rows": 11032,
+    "columns": 13,
+    "headers": [
+      "ID",
+      "Country",
+      "Education",
+      "First Contact",
+      "Last Contact",
+      "Status",
+      "Stage",
+      "First Call",
+      "Signed up for a demo",
+      "Filled in customer survey",
+      "Did sign up to the platform",
+      "Account Manager assigned",
+      "Subscribed"
+    ]
+  },
+  "targets": {
+    "subscribed": {
+      "column": "Subscribed",
+      "encoding": "Date of subscription; empty = no subscription recorded",
+      "validDates": 47,
+      "nonEmpty": 48,
+      "statusCounts": {
+        "empty": 10984,
+        "valid": 47,
+        "placeholder": 1
+      },
+      "placeholderRows": [
+        {
+          "id": 7889,
+          "stage": "subscribed already",
+          "firstCall": true
+        }
+      ],
+      "prevalenceValidDates": 0.004260333575054388,
+      "prevalenceNonEmpty": 0.00435097897026831,
+      "stageAgreement": {
+        "stageSubscribedAndDate": 44,
+        "stageSubscribedNoDate": 2,
+        "dateButOtherStage": 4
+      }
+    },
+    "firstCall": {
+      "column": "First Call",
+      "encoding": "Date of first call; empty = no call recorded (not necessarily no call \u2014 see funnel)",
+      "validDates": 441,
+      "prevalence": 0.0399746192893401,
+      "statusCounts": {
+        "empty": 10591,
+        "valid": 441
+      }
+    }
+  },
+  "funnel": {
+    "stepCounts": {
+      "First Call": 441,
+      "Signed up for a demo": 283,
+      "Filled in customer survey": 184,
+      "Did sign up to the platform": 295,
+      "Account Manager assigned": 71,
+      "Subscribed": 47
+    },
+    "implication": {
+      "First Call": {
+        "n": 441,
+        "Signed up for a demo": 0.26077097505668934,
+        "Filled in customer survey": 0.2562358276643991,
+        "Did sign up to the platform": 0.5374149659863946,
+        "Account Manager assigned": 0.1564625850340136,
+        "Subscribed": 0.10657596371882086
+      },
+      "Signed up for a demo": {
+        "n": 283,
+        "First Call": 0.40636042402826855,
+        "Filled in customer survey": 0.6501766784452296,
+        "Did sign up to the platform": 0.31095406360424027,
+        "Account Manager assigned": 0.16607773851590105,
+        "Subscribed": 0.11307420494699646
+      },
+      "Filled in customer survey": {
+        "n": 184,
+        "First Call": 0.6141304347826086,
+        "Signed up for a demo": 1.0,
+        "Did sign up to the platform": 0.47282608695652173,
+        "Account Manager assigned": 0.2554347826086957,
+        "Subscribed": 0.17391304347826086
+      },
+      "Did sign up to the platform": {
+        "n": 295,
+        "First Call": 0.8033898305084746,
+        "Signed up for a demo": 0.2983050847457627,
+        "Filled in customer survey": 0.29491525423728815,
+        "Account Manager assigned": 0.23389830508474577,
+        "Subscribed": 0.15254237288135594
+      },
+      "Account Manager assigned": {
+        "n": 71,
+        "First Call": 0.971830985915493,
+        "Signed up for a demo": 0.6619718309859155,
+        "Filled in customer survey": 0.6619718309859155,
+        "Did sign up to the platform": 0.971830985915493,
+        "Subscribed": 0.6197183098591549
+      },
+      "Subscribed": {
+        "n": 47,
+        "First Call": 1.0,
+        "Signed up for a demo": 0.6808510638297872,
+        "Filled in customer survey": 0.6808510638297872,
+        "Did sign up to the platform": 0.9574468085106383,
+        "Account Manager assigned": 0.9361702127659575
+      }
+    },
+    "ordering": [
+      {
+        "earlier": "First Contact",
+        "later": "Last Contact",
+        "both": 10294,
+        "laterBeforeEarlier": 3,
+        "sameDay": 8586
+      },
+      {
+        "earlier": "First Contact",
+        "later": "First Call",
+        "both": 328,
+        "laterBeforeEarlier": 14,
+        "sameDay": 3
+      },
+      {
+        "earlier": "Signed up for a demo",
+        "later": "First Call",
+        "both": 115,
+        "laterBeforeEarlier": 10,
+        "sameDay": 9
+      },
+      {
+        "earlier": "First Call",
+        "later": "Did sign up to the platform",
+        "both": 237,
+        "laterBeforeEarlier": 57,
+        "sameDay": 151
+      },
+      {
+        "earlier": "Did sign up to the platform",
+        "later": "Subscribed",
+        "both": 45,
+        "laterBeforeEarlier": 0,
+        "sameDay": 2
+      },
+      {
+        "earlier": "First Call",
+        "later": "Subscribed",
+        "both": 47,
+        "laterBeforeEarlier": 1,
+        "sameDay": 0
+      },
+      {
+        "earlier": "Filled in customer survey",
+        "later": "Subscribed",
+        "both": 32,
+        "laterBeforeEarlier": 0,
+        "sameDay": 0
+      },
+      {
+        "earlier": "Account Manager assigned",
+        "later": "Subscribed",
+        "both": 44,
+        "laterBeforeEarlier": 11,
+        "sameDay": 3
+      }
+    ],
+    "noFirstCallButLaterStep": 213,
+    "noFirstCallLaterStepBreakdown": [
+      [
+        "Signed up for a demo",
+        96
+      ],
+      [
+        "Signed up for a demo + Filled in customer survey",
+        59
+      ],
+      [
+        "Did sign up to the platform",
+        44
+      ],
+      [
+        "Signed up for a demo + Filled in customer survey + Did sign up to the platform",
+        11
+      ],
+      [
+        "Signed up for a demo + Filled in customer survey + Did sign up to the platform + Account Manager assigned",
+        1
+      ],
+      [
+        "Signed up for a demo + Did sign up to the platform",
+        1
+      ],
+      [
+        "Did sign up to the platform + Account Manager assigned",
+        1
+      ]
+    ],
+    "byStage": {
+      "(empty)": {
+        "n": 10088,
+        "firstCall": 142,
+        "demo": 242,
+        "subscribed": 4
+      },
+      "subscribed already": {
+        "n": 46,
+        "firstCall": 46,
+        "demo": 30,
+        "subscribed": 44
+      },
+      "declined/canceled call": {
+        "n": 65,
+        "firstCall": 43,
+        "demo": 7,
+        "subscribed": 0
+      },
+      "did not join the call": {
+        "n": 38,
+        "firstCall": 37,
+        "demo": 2,
+        "subscribed": 0
+      },
+      "not interested": {
+        "n": 626,
+        "firstCall": 42,
+        "demo": 0,
+        "subscribed": 0
+      },
+      "interested": {
+        "n": 141,
+        "firstCall": 127,
+        "demo": 2,
+        "subscribed": 0
+      },
+      "do not contact": {
+        "n": 28,
+        "firstCall": 4,
+        "demo": 0,
+        "subscribed": 0
+      }
+    },
+    "byStatus": {
+      "(empty)": {
+        "n": 803,
+        "firstCall": 127,
+        "subscribed": 25,
+        "hasFirstContact": 217
+      },
+      "1st message": {
+        "n": 8500,
+        "firstCall": 85,
+        "subscribed": 10,
+        "hasFirstContact": 8409
+      },
+      "3rd message": {
+        "n": 821,
+        "firstCall": 52,
+        "subscribed": 2,
+        "hasFirstContact": 798
+      },
+      "2nd message": {
+        "n": 908,
+        "firstCall": 177,
+        "subscribed": 11,
+        "hasFirstContact": 892
+      }
+    },
+    "firstRecorded": {
+      "First Contact": "2020-03-10",
+      "Last Contact": "2020-03-10",
+      "First Call": "2020-06-19",
+      "Signed up for a demo": "2021-08-31",
+      "Filled in customer survey": "2021-09-01",
+      "Did sign up to the platform": "2020-07-07",
+      "Account Manager assigned": "2020-11-11",
+      "Subscribed": "2020-09-15"
+    }
+  },
+  "window": {
+    "subscribersWithFirstContact": 22,
+    "subscribers": 47,
+    "observationStart": "2020-03-10",
+    "observationEnd": "2022-04-28",
+    "firstContactRange": [
+      "2020-03-10",
+      "2022-04-21"
+    ],
+    "daysContactToSubscribe": {
+      "n": 22,
+      "min": -27,
+      "median": 129.0,
+      "p90": 274,
+      "max": 335,
+      "negative": 1
+    },
+    "daysContactToFirstCall": {
+      "n": 328,
+      "median": 9.0,
+      "p90": 142,
+      "negative": 14
+    },
+    "contactsWithinP90OfEnd": 2472,
+    "cohorts": {
+      "2020-Q1": {
+        "n": 25,
+        "firstCall": 0,
+        "subscribed": 0
+      },
+      "2020-Q2": {
+        "n": 108,
+        "firstCall": 17,
+        "subscribed": 1
+      },
+      "2020-Q3": {
+        "n": 7,
+        "firstCall": 0,
+        "subscribed": 0
+      },
+      "2020-Q4": {
+        "n": 535,
+        "firstCall": 49,
+        "subscribed": 1
+      },
+      "2021-Q1": {
+        "n": 4347,
+        "firstCall": 169,
+        "subscribed": 5
+      },
+      "2021-Q2": {
+        "n": 2540,
+        "firstCall": 64,
+        "subscribed": 12
+      },
+      "2021-Q3": {
+        "n": 622,
+        "firstCall": 11,
+        "subscribed": 1
+      },
+      "2021-Q4": {
+        "n": 730,
+        "firstCall": 6,
+        "subscribed": 1
+      },
+      "2022-Q1": {
+        "n": 1086,
+        "firstCall": 12,
+        "subscribed": 1
+      },
+      "2022-Q2": {
+        "n": 316,
+        "firstCall": 0,
+        "subscribed": 0
+      }
+    }
+  },
+  "identifier": {
+    "missing": 0,
+    "nonInteger": 0,
+    "duplicateIds": 0,
+    "min": 1,
+    "max": 11793,
+    "gapsInSequence": 761,
+    "rowsWithIdenticalNonIdValues": 7945
+  },
+  "countries": {
+    "rawDistinct": 103,
+    "distinctAfterProposedMapping": 77,
+    "rowsAffected": 75,
+    "proposals": [
+      {
+        "raw": "Usa",
+        "n": 26,
+        "action": "\u2192 USA"
+      },
+      {
+        "raw": "usa",
+        "n": 10,
+        "action": "\u2192 USA"
+      },
+      {
+        "raw": "-",
+        "n": 10,
+        "action": "invalid \u2192 Unknown"
+      },
+      {
+        "raw": "Czechia (Czech Republic)",
+        "n": 3,
+        "action": "\u2192 Czechia"
+      },
+      {
+        "raw": "Dubai",
+        "n": 3,
+        "action": "\u2192 United Arab Emirates"
+      },
+      {
+        "raw": "Uk",
+        "n": 2,
+        "action": "\u2192 UK"
+      },
+      {
+        "raw": "England",
+        "n": 2,
+        "action": "\u2192 UK"
+      },
+      {
+        "raw": "Full time",
+        "n": 1,
+        "action": "invalid \u2192 Unknown"
+      },
+      {
+        "raw": "Chuang",
+        "n": 1,
+        "action": "invalid \u2192 Unknown"
+      },
+      {
+        "raw": "Seoul",
+        "n": 1,
+        "action": "\u2192 South Korea"
+      },
+      {
+        "raw": "uSA",
+        "n": 1,
+        "action": "\u2192 USA"
+      },
+      {
+        "raw": "Singapore ",
+        "n": 1,
+        "action": "trim whitespace \u2192 Singapore"
+      },
+      {
+        "raw": "canada",
+        "n": 1,
+        "action": "\u2192 Canada"
+      },
+      {
+        "raw": "Nottingham",
+        "n": 1,
+        "action": "\u2192 UK"
+      },
+      {
+        "raw": "CA ",
+        "n": 1,
+        "action": "ambiguous: Canada or California (USA)? \u2014 mapped to Unknown until confirmed"
+      },
+      {
+        "raw": "CA",
+        "n": 1,
+        "action": "ambiguous: Canada or California (USA)? \u2014 mapped to Unknown until confirmed"
+      },
+      {
+        "raw": "Georgia ",
+        "n": 1,
+        "action": "trim whitespace \u2192 Georgia"
+      },
+      {
+        "raw": "Luxembourg ",
+        "n": 1,
+        "action": "trim whitespace \u2192 Luxembourg"
+      },
+      {
+        "raw": "Bulgaria & UK",
+        "n": 1,
+        "action": "multiple countries \u2192 Unknown (or first listed)"
+      },
+      {
+        "raw": "Australia ",
+        "n": 1,
+        "action": "trim whitespace \u2192 Australia"
+      },
+      {
+        "raw": "Greek",
+        "n": 1,
+        "action": "\u2192 Greece"
+      },
+      {
+        "raw": "California",
+        "n": 1,
+        "action": "\u2192 USA"
+      },
+      {
+        "raw": "Philadelphia",
+        "n": 1,
+        "action": "\u2192 USA"
+      },
+      {
+        "raw": "Russia&Ukraine",
+        "n": 1,
+        "action": "multiple countries \u2192 Unknown (or first listed)"
+      },
+      {
+        "raw": "Korea",
+        "n": 1,
+        "action": "\u2192 South Korea"
+      },
+      {
+        "raw": "Vietnamese",
+        "n": 1,
+        "action": "\u2192 Vietnam"
+      }
+    ],
+    "longTail": {
+      "countriesWithUnder20Rows": 55,
+      "rowsInThoseCountries": 223
+    }
+  },
+  "import": {
+    "available": true,
+    "db": "tawala.sqlite",
+    "dbRows": 11032,
+    "rawRows": 11032,
+    "subscribedDb": 48,
+    "subscribedRawValid": 47,
+    "subscribedExpected": 48,
+    "platformDb": 295,
+    "platformRawValid": 295,
+    "firstCallDb": 441,
+    "firstCallRawValid": 441,
+    "dbStatusCounts": {
+      "pendiente": 8916,
+      "aceptada": 650,
+      "rechazada": 617,
+      "dm_sent": 849
+    },
+    "issues": [
+      "Import maps Stage/Status to dashboard status 'aceptada' for both 'interested' and 'subscribed already' \u2014 that status must never be used as a subscription target."
+    ]
+  },
+  "profiles": [
+    {
+      "column": "ID",
+      "nonNull": 11032,
+      "missing": 0,
+      "missingRate": 0.0,
+      "unique": 11032,
+      "kinds": {
+        "number": 11032
+      }
+    },
+    {
+      "column": "Country",
+      "nonNull": 10141,
+      "missing": 891,
+      "missingRate": 0.0807650471356055,
+      "unique": 103,
+      "kinds": {
+        "empty": 891,
+        "text": 10141
+      },
+      "top": [
+        [
+          "USA",
+          6604
+        ],
+        [
+          "Canada",
+          817
+        ],
+        [
+          "France",
+          336
+        ],
+        [
+          "UK",
+          329
+        ],
+        [
+          "Germany",
+          282
+        ],
+        [
+          "Australia",
+          269
+        ],
+        [
+          "Saudi Arabia",
+          206
+        ],
+        [
+          "Spain",
+          169
+        ],
+        [
+          "Switzerland",
+          143
+        ],
+        [
+          "United Arab Emirates",
+          110
+        ]
+      ],
+      "whitespaceVariants": [
+        "Australia ",
+        "CA ",
+        "Georgia ",
+        "Luxembourg ",
+        "Singapore "
+      ],
+      "normalisedUnique": 93
+    },
+    {
+      "column": "Education",
+      "nonNull": 7429,
+      "missing": 3603,
+      "missingRate": 0.326595358955765,
+      "unique": 30,
+      "kinds": {
+        "empty": 3603,
+        "text": 7429
+      },
+      "top": [
+        [
+          "B27",
+          1942
+        ],
+        [
+          "B11",
+          923
+        ],
+        [
+          "B10",
+          670
+        ],
+        [
+          "B9",
+          635
+        ],
+        [
+          "B1",
+          393
+        ],
+        [
+          "B29",
+          353
+        ],
+        [
+          "B21",
+          331
+        ],
+        [
+          "B17",
+          227
+        ],
+        [
+          "B30",
+          218
+        ],
+        [
+          "B14",
+          218
+        ]
+      ],
+      "whitespaceVariants": [],
+      "normalisedUnique": 30
+    },
+    {
+      "column": "First Contact",
+      "nonNull": 10317,
+      "missing": 715,
+      "missingRate": 0.06481145757795503,
+      "unique": 346,
+      "kinds": {
+        "empty": 715,
+        "datetime": 10316,
+        "text": 1
+      },
+      "dateStatus": {
+        "empty": 715,
+        "valid": 10316,
+        "invalid": 1
+      },
+      "min": "2020-03-10",
+      "max": "2022-04-21",
+      "nonDateValues": [
+        [
+          "2021-13-12",
+          1
+        ]
+      ]
+    },
+    {
+      "column": "Last Contact",
+      "nonNull": 10722,
+      "missing": 310,
+      "missingRate": 0.02810007251631617,
+      "unique": 450,
+      "kinds": {
+        "empty": 310,
+        "datetime": 10648,
+        "text": 74
+      },
+      "dateStatus": {
+        "empty": 310,
+        "valid": 10648,
+        "text_date": 31,
+        "implausible": 42,
+        "invalid": 1
+      },
+      "min": "2020-03-10",
+      "max": "2022-04-23",
+      "nonDateValues": [
+        [
+          "27.12.2021",
+          6
+        ],
+        [
+          "06.01.2022",
+          6
+        ],
+        [
+          "06.01.2021",
+          5
+        ],
+        [
+          "03.01.2021",
+          5
+        ],
+        [
+          "25.12.2021",
+          4
+        ],
+        [
+          "06.01.2023",
+          4
+        ],
+        [
+          "03.01.2022",
+          3
+        ],
+        [
+          "03.01.2023",
+          3
+        ],
+        [
+          "22.12.2021",
+          2
+        ],
+        [
+          "25.12.2022",
+          2
+        ]
+      ]
+    },
+    {
+      "column": "Status",
+      "nonNull": 10229,
+      "missing": 803,
+      "missingRate": 0.07278825235678027,
+      "unique": 3,
+      "kinds": {
+        "empty": 803,
+        "text": 10229
+      },
+      "top": [
+        [
+          "1st message",
+          8500
+        ],
+        [
+          "2nd message",
+          908
+        ],
+        [
+          "3rd message",
+          821
+        ]
+      ],
+      "whitespaceVariants": [],
+      "normalisedUnique": 3
+    },
+    {
+      "column": "Stage",
+      "nonNull": 944,
+      "missing": 10088,
+      "missingRate": 0.9144307469180566,
+      "unique": 6,
+      "kinds": {
+        "empty": 10088,
+        "text": 944
+      },
+      "top": [
+        [
+          "not interested",
+          626
+        ],
+        [
+          "interested",
+          141
+        ],
+        [
+          "declined/canceled call",
+          65
+        ],
+        [
+          "subscribed already",
+          46
+        ],
+        [
+          "did not join the call",
+          38
+        ],
+        [
+          "do not contact",
+          28
+        ]
+      ],
+      "whitespaceVariants": [],
+      "normalisedUnique": 6
+    },
+    {
+      "column": "First Call",
+      "nonNull": 441,
+      "missing": 10591,
+      "missingRate": 0.9600253807106599,
+      "unique": 242,
+      "kinds": {
+        "empty": 10591,
+        "datetime": 441
+      },
+      "dateStatus": {
+        "empty": 10591,
+        "valid": 441
+      },
+      "min": "2020-06-19",
+      "max": "2022-04-28",
+      "nonDateValues": []
+    },
+    {
+      "column": "Signed up for a demo",
+      "nonNull": 283,
+      "missing": 10749,
+      "missingRate": 0.9743473531544597,
+      "unique": 125,
+      "kinds": {
+        "empty": 10749,
+        "datetime": 283
+      },
+      "dateStatus": {
+        "empty": 10749,
+        "valid": 283
+      },
+      "min": "2021-08-31",
+      "max": "2022-04-25",
+      "nonDateValues": []
+    },
+    {
+      "column": "Filled in customer survey",
+      "nonNull": 184,
+      "missing": 10848,
+      "missingRate": 0.9833212472806382,
+      "unique": 97,
+      "kinds": {
+        "empty": 10848,
+        "datetime": 184
+      },
+      "dateStatus": {
+        "empty": 10848,
+        "valid": 184
+      },
+      "min": "2021-09-01",
+      "max": "2022-04-25",
+      "nonDateValues": []
+    },
+    {
+      "column": "Did sign up to the platform",
+      "nonNull": 423,
+      "missing": 10609,
+      "missingRate": 0.9616569978245105,
+      "unique": 189,
+      "kinds": {
+        "datetime": 295,
+        "empty": 10609,
+        "text": 127,
+        "excel_error": 1
+      },
+      "dateStatus": {
+        "valid": 295,
+        "empty": 10609,
+        "explicit_no": 127,
+        "excel_error": 1
+      },
+      "min": "2020-07-07",
+      "max": "2022-04-27",
+      "nonDateValues": [
+        [
+          "No",
+          127
+        ],
+        [
+          "#VALUE!",
+          1
+        ]
+      ]
+    },
+    {
+      "column": "Account Manager assigned",
+      "nonNull": 71,
+      "missing": 10961,
+      "missingRate": 0.9935641769398115,
+      "unique": 52,
+      "kinds": {
+        "empty": 10961,
+        "datetime": 71
+      },
+      "dateStatus": {
+        "empty": 10961,
+        "valid": 71
+      },
+      "min": "2020-11-11",
+      "max": "2022-04-22",
+      "nonDateValues": []
+    },
+    {
+      "column": "Subscribed",
+      "nonNull": 48,
+      "missing": 10984,
+      "missingRate": 0.9956490210297317,
+      "unique": 44,
+      "kinds": {
+        "empty": 10984,
+        "datetime": 47,
+        "text": 1
+      },
+      "dateStatus": {
+        "empty": 10984,
+        "valid": 47,
+        "placeholder": 1
+      },
+      "min": "2020-09-15",
+      "max": "2022-04-27",
+      "nonDateValues": [
+        [
+          "0000-00-00",
+          1
+        ]
+      ]
+    }
+  ],
+  "dictionary": [
+    {
+      "column": "ID",
+      "role": "identifier",
+      "meaning": "Row identifier.",
+      "stored_types": "number:11032",
+      "non_null": 11032,
+      "missing_pct": 0.0,
+      "distinct": 11032,
+      "range_or_top_values": "",
+      "data_issues": "",
+      "modelling_use": "Exclude from modelling."
+    },
+    {
+      "column": "Country",
+      "role": "categorical (pre-contact)",
+      "meaning": "Prospect country, free text.",
+      "stored_types": "empty:891, text:10141",
+      "non_null": 10141,
+      "missing_pct": 8.1,
+      "distinct": 103,
+      "range_or_top_values": "USA (6604); Canada (817); France (336); UK (329); Germany (282)",
+      "data_issues": "5 whitespace variants; 103 raw \u2192 93 trimmed/lower-cased",
+      "modelling_use": "Targeting feature after normalisation (see country proposals)."
+    },
+    {
+      "column": "Education",
+      "role": "categorical (pre-contact)",
+      "meaning": "Education level, anonymised codes B1\u2013B30.",
+      "stored_types": "empty:3603, text:7429",
+      "non_null": 7429,
+      "missing_pct": 32.7,
+      "distinct": 30,
+      "range_or_top_values": "B27 (1942); B11 (923); B10 (670); B9 (635); B1 (393)",
+      "data_issues": "",
+      "modelling_use": "Targeting feature; code meanings unknown."
+    },
+    {
+      "column": "First Contact",
+      "role": "date",
+      "meaning": "Date of first outreach message.",
+      "stored_types": "empty:715, datetime:10316, text:1",
+      "non_null": 10317,
+      "missing_pct": 6.5,
+      "distinct": 346,
+      "range_or_top_values": "2020-03-10 \u2192 2022-04-21",
+      "data_issues": "invalid=1",
+      "modelling_use": "Split/cohort key; not a feature."
+    },
+    {
+      "column": "Last Contact",
+      "role": "date",
+      "meaning": "Date of most recent outreach.",
+      "stored_types": "empty:310, datetime:10648, text:74",
+      "non_null": 10722,
+      "missing_pct": 2.8,
+      "distinct": 450,
+      "range_or_top_values": "2020-03-10 \u2192 2022-04-23",
+      "data_issues": "text_date=31, implausible=42, invalid=1",
+      "modelling_use": "Audit only; post-hoc relative to first contact."
+    },
+    {
+      "column": "Status",
+      "role": "ordinal (activity)",
+      "meaning": "Outreach sequence reached: 1st / 2nd / 3rd message.",
+      "stored_types": "empty:803, text:10229",
+      "non_null": 10229,
+      "missing_pct": 7.3,
+      "distinct": 3,
+      "range_or_top_values": "1st message (8500); 2nd message (908); 3rd message (821)",
+      "data_issues": "",
+      "modelling_use": "Activity feature; empty status is strongly associated with conversion (see findings)."
+    },
+    {
+      "column": "Stage",
+      "role": "categorical (outcome-like)",
+      "meaning": "Prospect response / pipeline outcome.",
+      "stored_types": "empty:10088, text:944",
+      "non_null": 944,
+      "missing_pct": 91.4,
+      "distinct": 6,
+      "range_or_top_values": "not interested (626); interested (141); declined/canceled call (65); subscribed already (46); did not join the call (38)",
+      "data_issues": "",
+      "modelling_use": "EXCLUDE \u2014 contains 'subscribed already' (target leakage)."
+    },
+    {
+      "column": "First Call",
+      "role": "event date",
+      "meaning": "Date of first sales call.",
+      "stored_types": "empty:10591, datetime:441",
+      "non_null": 441,
+      "missing_pct": 96.0,
+      "distinct": 242,
+      "range_or_top_values": "2020-06-19 \u2192 2022-04-28",
+      "data_issues": "",
+      "modelling_use": "Secondary target; activity feature for the subscription target."
+    },
+    {
+      "column": "Signed up for a demo",
+      "role": "event date",
+      "meaning": "Date prospect booked a demo.",
+      "stored_types": "empty:10749, datetime:283",
+      "non_null": 283,
+      "missing_pct": 97.4,
+      "distinct": 125,
+      "range_or_top_values": "2021-08-31 \u2192 2022-04-25",
+      "data_issues": "",
+      "modelling_use": "Activity feature; only recorded from 2021-08-31."
+    },
+    {
+      "column": "Filled in customer survey",
+      "role": "event date",
+      "meaning": "Date prospect completed survey.",
+      "stored_types": "empty:10848, datetime:184",
+      "non_null": 184,
+      "missing_pct": 98.3,
+      "distinct": 97,
+      "range_or_top_values": "2021-09-01 \u2192 2022-04-25",
+      "data_issues": "",
+      "modelling_use": "Exclude \u2014 customer action; only recorded from 2021-09-01; always co-occurs with demo."
+    },
+    {
+      "column": "Did sign up to the platform",
+      "role": "event date / 'No'",
+      "meaning": "Date of platform sign-up; also contains explicit 'No'.",
+      "stored_types": "datetime:295, empty:10609, text:127, excel_error:1",
+      "non_null": 423,
+      "missing_pct": 96.2,
+      "distinct": 189,
+      "range_or_top_values": "2020-07-07 \u2192 2022-04-27",
+      "data_issues": "explicit_no=127, excel_error=1",
+      "modelling_use": "Exclude \u2014 96% of subscribers; near-duplicate of target."
+    },
+    {
+      "column": "Account Manager assigned",
+      "role": "event date",
+      "meaning": "Date an account manager was assigned.",
+      "stored_types": "empty:10961, datetime:71",
+      "non_null": 71,
+      "missing_pct": 99.4,
+      "distinct": 52,
+      "range_or_top_values": "2020-11-11 \u2192 2022-04-22",
+      "data_issues": "",
+      "modelling_use": "EXCLUDE \u2014 post-outcome leakage (often after subscription)."
+    },
+    {
+      "column": "Subscribed",
+      "role": "event date (target)",
+      "meaning": "Date of subscription.",
+      "stored_types": "empty:10984, datetime:47, text:1",
+      "non_null": 48,
+      "missing_pct": 99.6,
+      "distinct": 44,
+      "range_or_top_values": "2020-09-15 \u2192 2022-04-27",
+      "data_issues": "placeholder=1",
+      "modelling_use": "PRIMARY TARGET: valid date = subscribed."
+    }
+  ],
+  "keyFindings": [
+    "**Subscription is rare: 47 valid dates in 11,032 records (0.43%)**, plus one `0000-00-00` placeholder. First call has 441 positives (4.0%).",
+    "**Missing First Call means 'not recorded', not 'no call'.** 213 rows reached a later step (demo, survey, platform) with no First Call date. The funnel is also not strictly ordered: platform sign-up is dated before the first call in 57 of 237 rows that have both.",
+    "**Demo and survey were only collected from 2021-08-31.** Earlier rows cannot have them, so their absence before that date is structural, not a negative signal.",
+    "**Empty `Status` rows convert at 3.1% vs 0.22%** for rows in the outreach sequence; only 217 of 803 have a First Contact date. These look like inbound or manually added customers, not outreach prospects.",
+    "**Leakage confirmed:** `Stage` contains 'subscribed already'; `Account Manager assigned` is dated after subscription in 11 of 44 cases and present for 94% of subscribers.",
+    "**Country needs normalisation:** 103 raw values \u2192 77 (case variants of USA/UK, cities, demonyms, invalid entries).",
+    "**Observation window 2020-03-10 \u2192 2022-04-28.** Median 129 days (p90 274) from first contact to subscription, but only 22 of 47 subscribers have a First Contact date. 2,472 contacts were made within that p90 of the end, so recent cohorts are right-censored.",
+    "**Date quality:** 778 blank rows; 31 dates stored as text; 42 implausible future text dates in `Last Contact` (Excel drag-fill runs such as 06.01.2021 \u2026 06.01.2042, excluded); 2 impossible date(s) (`2021-13-12`); 1 `#VALUE!` error cell."
+  ],
+  "openQuestions": [
+    "Is ID 7889 (`Subscribed = 0000-00-00`, Stage 'subscribed already') a real subscriber with an unknown date?",
+    "Does an empty `First Call` mean no call happened, or only that it was not logged? (Data suggests the latter for at least 213 rows.)",
+    "Who are the prospects with empty `Status` \u2014 inbound sign-ups, referrals, or manual entries? Should they be excluded from the outreach analysis?",
+    "Was the demo/survey step introduced in late August 2021? Should the activity analysis be limited to contacts after that date?",
+    "What is the intended stage order (call \u2192 demo \u2192 platform \u2192 subscribe)? Platform sign-up precedes the first call in about a quarter of the rows that have both.",
+    "Can the `Last Contact` drag-fill runs (e.g. 06.01.2021 \u2026 06.01.2042) be corrected from the source CRM?",
+    "What do Education codes B1\u2013B30 mean, and is any ordering between them meaningful?",
+    "Does `CA` mean Canada or California? Confirm the other proposed country mappings.",
+    "What observation window should define 'did not subscribe' (e.g. 90 days after first contact)?",
+    "Does `2021-13-12` (First Contact) mean 13 Dec 2021?"
+  ]
+}

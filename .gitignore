@@ -1,0 +1,25 @@
+# ── Confidential: never commit (methodology §11) ──
+# raw CRM snapshot + processed row-level datasets
+data/
+# trained agents derived from confidential data
+models/
+*.xlsx
+*.xls
+*.csv.gz
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.db
+*.docx
+*.pdf
+.env
+.env.*
+
+# ── Environments / tooling ──
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

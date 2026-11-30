@@ -1,0 +1,2252 @@
+{
+  "frozen_at": "2026-11-30T14:20:59+00:00",
+  "note": "Ranked on train, checked on validation. The test split was not read. Do not edit — re-run step 08.",
+  "inputs": {
+    "processed_manifest_sha": "69e33823b090e8bb",
+    "rl_config_sha": "d9d7afc6d787780e"
+  },
+  "thresholds": {
+    "small_train": 50,
+    "min_validation": 30,
+    "duplicate_jaccard": 0.8
+  },
+  "workflows": {
+    "targeting": {
+      "outcome": "first call within 180 days (outreach prospects)",
+      "decision_time_note": "pre-contact attributes only",
+      "reward": {
+        "w_conversion": 0.7,
+        "w_coverage": 0.3,
+        "w_complexity": 0.005,
+        "min_support": 30,
+        "conversion_scale": "lift",
+        "prior_strength": 0,
+        "infeasible_reward": -1.0
+      },
+      "train": {
+        "n": 4880,
+        "positives": 209,
+        "base_rate": 0.04282786885245902
+      },
+      "validation": {
+        "n": 1641,
+        "positives": 42,
+        "base_rate": 0.025594149908592323
+      },
+      "segments": [
+        {
+          "rank": 1,
+          "segment": "country = India",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "India"
+            }
+          ],
+          "K": 1,
+          "reward": 0.6081656675,
+          "train_n": 41,
+          "train_positives": 12,
+          "train_rate": 0.2926829268,
+          "train_ci_low": 0.1760901763,
+          "train_ci_high": 0.4447975708,
+          "train_lift": 6.8339362819,
+          "coverage": 0.0084016393,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "small segment (<50 train rows)",
+            "untestable on validation (0 rows)"
+          ]
+        },
+        {
+          "rank": 2,
+          "segment": "country = United Arab Emirates AND education = Unknown",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "United Arab Emirates"
+            },
+            {
+              "feature": "education",
+              "value": "Unknown"
+            }
+          ],
+          "K": 2,
+          "reward": 0.517464413,
+          "train_n": 31,
+          "train_positives": 4,
+          "train_rate": 0.1290322581,
+          "train_ci_low": 0.0513420116,
+          "train_ci_high": 0.2885275695,
+          "train_lift": 3.0128106189,
+          "coverage": 0.006352459,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "small segment (<50 train rows)",
+            "untestable on validation (0 rows)",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 3,
+          "segment": "country = United Arab Emirates",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "United Arab Emirates"
+            }
+          ],
+          "K": 1,
+          "reward": 0.5063374042,
+          "train_n": 35,
+          "train_positives": 4,
+          "train_rate": 0.1142857143,
+          "train_ci_low": 0.0453510585,
+          "train_ci_high": 0.2595179479,
+          "train_lift": 2.6684894053,
+          "coverage": 0.0071721311,
+          "val_n": 3,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.5615060804,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 2.0,
+          "confidence": "untested",
+          "flags": [
+            "small segment (<50 train rows)",
+            "untestable on validation (3 rows)",
+            "near-duplicate of #2"
+          ]
+        },
+        {
+          "rank": 4,
+          "segment": "country = South Africa AND education = B12",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "South Africa"
+            },
+            {
+              "feature": "education",
+              "value": "B12"
+            }
+          ],
+          "K": 2,
+          "reward": 0.5022887177,
+          "train_n": 89,
+          "train_positives": 10,
+          "train_rate": 0.1123595506,
+          "train_ci_low": 0.0621867637,
+          "train_ci_high": 0.1946119128,
+          "train_lift": 2.6235148648,
+          "coverage": 0.0182377049,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)"
+          ]
+        },
+        {
+          "rank": 5,
+          "segment": "country = South Africa",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "South Africa"
+            }
+          ],
+          "K": 1,
+          "reward": 0.5013253876,
+          "train_n": 93,
+          "train_positives": 10,
+          "train_rate": 0.1075268817,
+          "train_ci_low": 0.0594624296,
+          "train_ci_high": 0.1867292897,
+          "train_lift": 2.5106755158,
+          "coverage": 0.019057377,
+          "val_n": 1,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.7934567085,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 4.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (1 rows)",
+            "near-duplicate of #4"
+          ]
+        },
+        {
+          "rank": 6,
+          "segment": "education = B12",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B12"
+            }
+          ],
+          "K": 1,
+          "reward": 0.5013253876,
+          "train_n": 93,
+          "train_positives": 10,
+          "train_rate": 0.1075268817,
+          "train_ci_low": 0.0594624296,
+          "train_ci_high": 0.1867292897,
+          "train_lift": 2.5106755158,
+          "coverage": 0.019057377,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 4.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)",
+            "near-duplicate of #4"
+          ]
+        },
+        {
+          "rank": 7,
+          "segment": "education = B15",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B15"
+            }
+          ],
+          "K": 1,
+          "reward": 0.495396909,
+          "train_n": 87,
+          "train_positives": 9,
+          "train_rate": 0.1034482759,
+          "train_ci_low": 0.0553844833,
+          "train_ci_high": 0.1850516165,
+          "train_lift": 2.4154429962,
+          "coverage": 0.0178278689,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)"
+          ]
+        },
+        {
+          "rank": 8,
+          "segment": "country = Saudi Arabia AND education = B11",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Saudi Arabia"
+            },
+            {
+              "feature": "education",
+              "value": "B11"
+            }
+          ],
+          "K": 2,
+          "reward": 0.4746968753,
+          "train_n": 53,
+          "train_positives": 5,
+          "train_rate": 0.0943396226,
+          "train_ci_low": 0.0409720374,
+          "train_ci_high": 0.2025397567,
+          "train_lift": 2.2027624808,
+          "coverage": 0.0108606557,
+          "val_n": 7,
+          "val_positives": 1,
+          "val_rate": 0.1428571429,
+          "val_ci_low": 0.0256789559,
+          "val_ci_high": 0.5131345033,
+          "val_lift": 5.5816326531,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (7 rows)"
+          ]
+        },
+        {
+          "rank": 9,
+          "segment": "education = Unknown",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "Unknown"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4696642749,
+          "train_n": 620,
+          "train_positives": 44,
+          "train_rate": 0.0709677419,
+          "train_ci_low": 0.0532877199,
+          "train_ci_high": 0.0939317024,
+          "train_lift": 1.6570458404,
+          "coverage": 0.1270491803,
+          "val_n": 96,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.0384769475,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "below base rate on validation",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 10,
+          "segment": "country = Saudi Arabia",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Saudi Arabia"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4668128792,
+          "train_n": 106,
+          "train_positives": 9,
+          "train_rate": 0.0849056604,
+          "train_ci_low": 0.0453110451,
+          "train_ci_high": 0.1535352936,
+          "train_lift": 1.9824862327,
+          "coverage": 0.0217213115,
+          "val_n": 8,
+          "val_positives": 1,
+          "val_rate": 0.125,
+          "val_ci_low": 0.0224169089,
+          "val_ci_high": 0.4708948058,
+          "val_lift": 4.8839285714,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (8 rows)"
+          ]
+        },
+        {
+          "rank": 11,
+          "segment": "country = France AND education = B15",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "France"
+            },
+            {
+              "feature": "education",
+              "value": "B15"
+            }
+          ],
+          "K": 2,
+          "reward": 0.4667635653,
+          "train_n": 79,
+          "train_positives": 7,
+          "train_rate": 0.0886075949,
+          "train_ci_low": 0.0435847418,
+          "train_ci_high": 0.1717853138,
+          "train_lift": 2.0689237478,
+          "coverage": 0.0161885246,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 7.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)",
+            "near-duplicate of #7"
+          ]
+        },
+        {
+          "rank": 12,
+          "segment": "country = USA",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "USA"
+            }
+          ],
+          "K": 1,
+          "reward": 0.451612718,
+          "train_n": 2890,
+          "train_positives": 82,
+          "train_rate": 0.0283737024,
+          "train_ci_low": 0.0229178836,
+          "train_ci_high": 0.0350816973,
+          "train_lift": 0.6625055877,
+          "coverage": 0.5922131148,
+          "val_n": 1190,
+          "val_positives": 29,
+          "val_rate": 0.0243697479,
+          "val_ci_low": 0.0170205268,
+          "val_ci_high": 0.0347799801,
+          "val_lift": 0.9521608643,
+          "train_significant": false,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "below base rate on train",
+            "train CI includes base rate",
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 13,
+          "segment": "country = Germany",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Germany"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4497715947,
+          "train_n": 175,
+          "train_positives": 13,
+          "train_rate": 0.0742857143,
+          "train_ci_low": 0.0439235843,
+          "train_ci_high": 0.1229369225,
+          "train_lift": 1.7345181135,
+          "coverage": 0.0358606557,
+          "val_n": 60,
+          "val_positives": 1,
+          "val_rate": 0.0166666667,
+          "val_ci_low": 0.0029480839,
+          "val_ci_high": 0.0885533823,
+          "val_lift": 0.6511904762,
+          "train_significant": true,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 14,
+          "segment": "country = Canada AND education = Unknown",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Canada"
+            },
+            {
+              "feature": "education",
+              "value": "Unknown"
+            }
+          ],
+          "K": 2,
+          "reward": 0.4486848594,
+          "train_n": 89,
+          "train_positives": 7,
+          "train_rate": 0.0786516854,
+          "train_ci_low": 0.0386193309,
+          "train_ci_high": 0.1535531435,
+          "train_lift": 1.8364604054,
+          "coverage": 0.0182377049,
+          "val_n": 5,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.4344914948,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (5 rows)",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 15,
+          "segment": "country = Unknown",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Unknown"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4392098618,
+          "train_n": 69,
+          "train_positives": 5,
+          "train_rate": 0.0724637681,
+          "train_ci_low": 0.0313473092,
+          "train_ci_high": 0.1586759742,
+          "train_lift": 1.691976978,
+          "coverage": 0.0141393443,
+          "val_n": 3,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.5615060804,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (3 rows)",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 16,
+          "segment": "education = B14",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B14"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4371249256,
+          "train_n": 159,
+          "train_positives": 11,
+          "train_rate": 0.0691823899,
+          "train_ci_low": 0.0390659569,
+          "train_ci_high": 0.1196256796,
+          "train_lift": 1.6153591526,
+          "coverage": 0.0325819672,
+          "val_n": 59,
+          "val_positives": 1,
+          "val_rate": 0.0169491525,
+          "val_ci_low": 0.0029981567,
+          "val_ci_high": 0.0899593746,
+          "val_lift": 0.6622276029,
+          "train_significant": false,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 17,
+          "segment": "education = B1",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B1"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4349647626,
+          "train_n": 345,
+          "train_positives": 22,
+          "train_rate": 0.0637681159,
+          "train_ci_low": 0.0424849242,
+          "train_ci_high": 0.0946592696,
+          "train_lift": 1.4889397407,
+          "coverage": 0.0706967213,
+          "val_n": 4,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.4899000204,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (4 rows)"
+          ]
+        },
+        {
+          "rank": 18,
+          "segment": "country = UK",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "UK"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4203368397,
+          "train_n": 143,
+          "train_positives": 9,
+          "train_rate": 0.0629370629,
+          "train_ci_low": 0.0334611083,
+          "train_ci_high": 0.1152814824,
+          "train_lift": 1.4695352494,
+          "coverage": 0.0293032787,
+          "val_n": 61,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.0592459162,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 19,
+          "segment": "country = France",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "France"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4201796481,
+          "train_n": 212,
+          "train_positives": 13,
+          "train_rate": 0.0613207547,
+          "train_ci_low": 0.0361825127,
+          "train_ci_high": 0.1020744313,
+          "train_lift": 1.4317956125,
+          "coverage": 0.043442623,
+          "val_n": 88,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 3.469446952e-18,
+          "val_ci_high": 0.0418285396,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 20,
+          "segment": "education = B16",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B16"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4201796481,
+          "train_n": 212,
+          "train_positives": 13,
+          "train_rate": 0.0613207547,
+          "train_ci_low": 0.0361825127,
+          "train_ci_high": 0.1020744313,
+          "train_lift": 1.4317956125,
+          "coverage": 0.043442623,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (0 rows)"
+          ]
+        }
+      ],
+      "shortlist_ranks": [
+        1,
+        2,
+        4,
+        7,
+        10
+      ]
+    },
+    "activity": {
+      "outcome": "first call within 180 days (outreach prospects)",
+      "decision_time_note": "outreach depth is recorded during outreach; its timing vs the first call is unknown — association only",
+      "reward": {
+        "w_conversion": 0.7,
+        "w_coverage": 0.3,
+        "w_complexity": 0.005,
+        "min_support": 50,
+        "conversion_scale": "lift",
+        "prior_strength": 0,
+        "infeasible_reward": -1.0
+      },
+      "train": {
+        "n": 4880,
+        "positives": 209,
+        "base_rate": 0.04282786885245902
+      },
+      "validation": {
+        "n": 1641,
+        "positives": 42,
+        "base_rate": 0.025594149908592323
+      },
+      "segments": [
+        {
+          "rank": 1,
+          "segment": "outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 1,
+          "reward": 0.6441911642,
+          "train_n": 366,
+          "train_positives": 134,
+          "train_rate": 0.3661202186,
+          "train_ci_low": 0.3183931924,
+          "train_ci_high": 0.4166285034,
+          "train_lift": 8.5486443381,
+          "coverage": 0.075,
+          "val_n": 100,
+          "val_positives": 19,
+          "val_rate": 0.19,
+          "val_ci_low": 0.1251465399,
+          "val_ci_high": 0.2777902407,
+          "val_lift": 7.4235714286,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": null,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "rank": 2,
+          "segment": "education = Unknown AND outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "Unknown"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 2,
+          "reward": 0.6398579659,
+          "train_n": 52,
+          "train_positives": 27,
+          "train_rate": 0.5192307692,
+          "train_ci_low": 0.3868545397,
+          "train_ci_high": 0.648961053,
+          "train_lift": 12.1236658079,
+          "coverage": 0.0106557377,
+          "val_n": 1,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.7934567085,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (1 rows)",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 3,
+          "segment": "country = Canada AND outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Canada"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 2,
+          "reward": 0.6186511436,
+          "train_n": 50,
+          "train_positives": 18,
+          "train_rate": 0.36,
+          "train_ci_low": 0.2413856297,
+          "train_ci_high": 0.4985923799,
+          "train_lift": 8.4057416268,
+          "coverage": 0.0102459016,
+          "val_n": 3,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.5615060804,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (3 rows)"
+          ]
+        },
+        {
+          "rank": 4,
+          "segment": "country = USA AND outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "USA"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 2,
+          "reward": 0.6121969506,
+          "train_n": 176,
+          "train_positives": 52,
+          "train_rate": 0.2954545455,
+          "train_ci_low": 0.23299851,
+          "train_ci_high": 0.36664918,
+          "train_lift": 6.8986515876,
+          "coverage": 0.0360655738,
+          "val_n": 67,
+          "val_positives": 13,
+          "val_rate": 0.1940298507,
+          "val_ci_low": 0.1170506386,
+          "val_ci_high": 0.3041933762,
+          "val_lift": 7.5810234542,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": null,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "rank": 5,
+          "segment": "education = B11 AND outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B11"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 2,
+          "reward": 0.5870746399,
+          "train_n": 50,
+          "train_positives": 12,
+          "train_rate": 0.24,
+          "train_ci_low": 0.142972524,
+          "train_ci_high": 0.3741294938,
+          "train_lift": 5.6038277512,
+          "coverage": 0.0102459016,
+          "val_n": 8,
+          "val_positives": 2,
+          "val_rate": 0.25,
+          "val_ci_low": 0.0714776889,
+          "val_ci_high": 0.5907301209,
+          "val_lift": 9.7678571429,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (8 rows)"
+          ]
+        },
+        {
+          "rank": 6,
+          "segment": "country = South Africa AND education = B12",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "South Africa"
+            },
+            {
+              "feature": "education",
+              "value": "B12"
+            }
+          ],
+          "K": 2,
+          "reward": 0.5022887177,
+          "train_n": 89,
+          "train_positives": 10,
+          "train_rate": 0.1123595506,
+          "train_ci_low": 0.0621867637,
+          "train_ci_high": 0.1946119128,
+          "train_lift": 2.6235148648,
+          "coverage": 0.0182377049,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)"
+          ]
+        },
+        {
+          "rank": 7,
+          "segment": "country = South Africa",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "South Africa"
+            }
+          ],
+          "K": 1,
+          "reward": 0.5013253876,
+          "train_n": 93,
+          "train_positives": 10,
+          "train_rate": 0.1075268817,
+          "train_ci_low": 0.0594624296,
+          "train_ci_high": 0.1867292897,
+          "train_lift": 2.5106755158,
+          "coverage": 0.019057377,
+          "val_n": 1,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.7934567085,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (1 rows)",
+            "near-duplicate of #6"
+          ]
+        },
+        {
+          "rank": 8,
+          "segment": "education = B12",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B12"
+            }
+          ],
+          "K": 1,
+          "reward": 0.5013253876,
+          "train_n": 93,
+          "train_positives": 10,
+          "train_rate": 0.1075268817,
+          "train_ci_low": 0.0594624296,
+          "train_ci_high": 0.1867292897,
+          "train_lift": 2.5106755158,
+          "coverage": 0.019057377,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)",
+            "near-duplicate of #6"
+          ]
+        },
+        {
+          "rank": 9,
+          "segment": "education = B15",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B15"
+            }
+          ],
+          "K": 1,
+          "reward": 0.495396909,
+          "train_n": 87,
+          "train_positives": 9,
+          "train_rate": 0.1034482759,
+          "train_ci_low": 0.0553844833,
+          "train_ci_high": 0.1850516165,
+          "train_lift": 2.4154429962,
+          "coverage": 0.0178278689,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)"
+          ]
+        },
+        {
+          "rank": 10,
+          "segment": "country = Saudi Arabia AND education = B11",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Saudi Arabia"
+            },
+            {
+              "feature": "education",
+              "value": "B11"
+            }
+          ],
+          "K": 2,
+          "reward": 0.4746968753,
+          "train_n": 53,
+          "train_positives": 5,
+          "train_rate": 0.0943396226,
+          "train_ci_low": 0.0409720374,
+          "train_ci_high": 0.2025397567,
+          "train_lift": 2.2027624808,
+          "coverage": 0.0108606557,
+          "val_n": 7,
+          "val_positives": 1,
+          "val_rate": 0.1428571429,
+          "val_ci_low": 0.0256789559,
+          "val_ci_high": 0.5131345033,
+          "val_lift": 5.5816326531,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (7 rows)"
+          ]
+        },
+        {
+          "rank": 11,
+          "segment": "education = Unknown",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "Unknown"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4696642749,
+          "train_n": 620,
+          "train_positives": 44,
+          "train_rate": 0.0709677419,
+          "train_ci_low": 0.0532877199,
+          "train_ci_high": 0.0939317024,
+          "train_lift": 1.6570458404,
+          "coverage": 0.1270491803,
+          "val_n": 96,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.0384769475,
+          "val_lift": 0.0,
+          "train_significant": true,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "below base rate on validation",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 12,
+          "segment": "country = Saudi Arabia",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Saudi Arabia"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4668128792,
+          "train_n": 106,
+          "train_positives": 9,
+          "train_rate": 0.0849056604,
+          "train_ci_low": 0.0453110451,
+          "train_ci_high": 0.1535352936,
+          "train_lift": 1.9824862327,
+          "coverage": 0.0217213115,
+          "val_n": 8,
+          "val_positives": 1,
+          "val_rate": 0.125,
+          "val_ci_low": 0.0224169089,
+          "val_ci_high": 0.4708948058,
+          "val_lift": 4.8839285714,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (8 rows)"
+          ]
+        },
+        {
+          "rank": 13,
+          "segment": "country = France AND education = B15",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "France"
+            },
+            {
+              "feature": "education",
+              "value": "B15"
+            }
+          ],
+          "K": 2,
+          "reward": 0.4667635653,
+          "train_n": 79,
+          "train_positives": 7,
+          "train_rate": 0.0886075949,
+          "train_ci_low": 0.0435847418,
+          "train_ci_high": 0.1717853138,
+          "train_lift": 2.0689237478,
+          "coverage": 0.0161885246,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 9.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (0 rows)",
+            "near-duplicate of #9"
+          ]
+        },
+        {
+          "rank": 14,
+          "segment": "country = South Africa AND education = B12 AND outreach_depth = 1",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "South Africa"
+            },
+            {
+              "feature": "education",
+              "value": "B12"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 1
+            }
+          ],
+          "K": 3,
+          "reward": 0.4580254672,
+          "train_n": 81,
+          "train_positives": 7,
+          "train_rate": 0.0864197531,
+          "train_ci_low": 0.042492043,
+          "train_ci_high": 0.1678010207,
+          "train_lift": 2.0178392108,
+          "coverage": 0.0165983607,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (0 rows)",
+            "near-duplicate of #6"
+          ]
+        },
+        {
+          "rank": 15,
+          "segment": "country = South Africa AND outreach_depth = 1",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "South Africa"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 1
+            }
+          ],
+          "K": 2,
+          "reward": 0.4557357613,
+          "train_n": 85,
+          "train_positives": 7,
+          "train_rate": 0.0823529412,
+          "train_ci_low": 0.0404632089,
+          "train_ci_high": 0.1603616299,
+          "train_lift": 1.9228820715,
+          "coverage": 0.0174180328,
+          "val_n": 1,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.7934567085,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (1 rows)",
+            "near-duplicate of #6"
+          ]
+        },
+        {
+          "rank": 16,
+          "segment": "education = B12 AND outreach_depth = 1",
+          "conditions": [
+            {
+              "feature": "education",
+              "value": "B12"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 1
+            }
+          ],
+          "K": 2,
+          "reward": 0.4557357613,
+          "train_n": 85,
+          "train_positives": 7,
+          "train_rate": 0.0823529412,
+          "train_ci_low": 0.0404632089,
+          "train_ci_high": 0.1603616299,
+          "train_lift": 1.9228820715,
+          "coverage": 0.0174180328,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (0 rows)",
+            "near-duplicate of #6"
+          ]
+        },
+        {
+          "rank": 17,
+          "segment": "country = USA",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "USA"
+            }
+          ],
+          "K": 1,
+          "reward": 0.451612718,
+          "train_n": 2890,
+          "train_positives": 82,
+          "train_rate": 0.0283737024,
+          "train_ci_low": 0.0229178836,
+          "train_ci_high": 0.0350816973,
+          "train_lift": 0.6625055877,
+          "coverage": 0.5922131148,
+          "val_n": 1190,
+          "val_positives": 29,
+          "val_rate": 0.0243697479,
+          "val_ci_low": 0.0170205268,
+          "val_ci_high": 0.0347799801,
+          "val_lift": 0.9521608643,
+          "train_significant": false,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "below base rate on train",
+            "train CI includes base rate",
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 18,
+          "segment": "country = Germany",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Germany"
+            }
+          ],
+          "K": 1,
+          "reward": 0.4497715947,
+          "train_n": 175,
+          "train_positives": 13,
+          "train_rate": 0.0742857143,
+          "train_ci_low": 0.0439235843,
+          "train_ci_high": 0.1229369225,
+          "train_lift": 1.7345181135,
+          "coverage": 0.0358606557,
+          "val_n": 60,
+          "val_positives": 1,
+          "val_rate": 0.0166666667,
+          "val_ci_low": 0.0029480839,
+          "val_ci_high": 0.0885533823,
+          "val_lift": 0.6511904762,
+          "train_significant": true,
+          "validation": "failed",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "below base rate on validation"
+          ]
+        },
+        {
+          "rank": 19,
+          "segment": "country = Canada AND education = Unknown",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "Canada"
+            },
+            {
+              "feature": "education",
+              "value": "Unknown"
+            }
+          ],
+          "K": 2,
+          "reward": 0.4486848594,
+          "train_n": 89,
+          "train_positives": 7,
+          "train_rate": 0.0786516854,
+          "train_ci_low": 0.0386193309,
+          "train_ci_high": 0.1535531435,
+          "train_lift": 1.8364604054,
+          "coverage": 0.0182377049,
+          "val_n": 5,
+          "val_positives": 0,
+          "val_rate": 0.0,
+          "val_ci_low": 0.0,
+          "val_ci_high": 0.4344914948,
+          "val_lift": 0.0,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (5 rows)",
+            "defined by missing or pooled values"
+          ]
+        },
+        {
+          "rank": 20,
+          "segment": "country = USA AND education = B9 AND outreach_depth = 3",
+          "conditions": [
+            {
+              "feature": "country",
+              "value": "USA"
+            },
+            {
+              "feature": "education",
+              "value": "B9"
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 3
+            }
+          ],
+          "K": 3,
+          "reward": 0.4435273017,
+          "train_n": 63,
+          "train_positives": 5,
+          "train_rate": 0.0793650794,
+          "train_ci_low": 0.0343753403,
+          "train_ci_high": 0.1727052801,
+          "train_lift": 1.8531176426,
+          "coverage": 0.0129098361,
+          "val_n": 0,
+          "val_positives": 0,
+          "val_rate": null,
+          "val_ci_low": null,
+          "val_ci_high": null,
+          "val_lift": null,
+          "train_significant": false,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "low",
+          "flags": [
+            "train CI includes base rate",
+            "untestable on validation (0 rows)"
+          ]
+        }
+      ],
+      "shortlist_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "subscription_activity": {
+      "outcome": "subscribed (all prospects, incl. likely inbound)",
+      "decision_time_note": "first call and demo precede subscription but are themselves outcomes of sales effort and prospect interest — association only; is_inbound is a population flag, not an activity",
+      "reward": {
+        "w_conversion": 0.7,
+        "w_coverage": 0.3,
+        "w_complexity": 0.005,
+        "min_support": 30,
+        "conversion_scale": "lift",
+        "prior_strength": 0.0,
+        "infeasible_reward": -1.0
+      },
+      "train": {
+        "n": 6619,
+        "positives": 29,
+        "base_rate": 0.004381326484363197
+      },
+      "validation": {
+        "n": 2207,
+        "positives": 10,
+        "base_rate": 0.004531037607612143
+      },
+      "segments": [
+        {
+          "rank": 1,
+          "segment": "first_call = 1 AND demo = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 1
+            }
+          ],
+          "K": 2,
+          "reward": 0.681445553,
+          "train_n": 70,
+          "train_positives": 18,
+          "train_rate": 0.2571428571,
+          "train_ci_low": 0.1692914195,
+          "train_ci_high": 0.3702635197,
+          "train_lift": 58.6906403941,
+          "coverage": 0.0105756157,
+          "val_n": 22,
+          "val_positives": 6,
+          "val_rate": 0.2727272727,
+          "val_ci_low": 0.1315058202,
+          "val_ci_high": 0.481521237,
+          "val_lift": 60.1909090909,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (22 rows)"
+          ]
+        },
+        {
+          "rank": 2,
+          "segment": "first_call = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            }
+          ],
+          "K": 1,
+          "reward": 0.6798547757,
+          "train_n": 269,
+          "train_positives": 29,
+          "train_rate": 0.1078066914,
+          "train_ci_low": 0.0761163114,
+          "train_ci_high": 0.1505412071,
+          "train_lift": 24.6059479554,
+          "coverage": 0.0406405801,
+          "val_n": 71,
+          "val_positives": 10,
+          "val_rate": 0.1408450704,
+          "val_ci_low": 0.0783411807,
+          "val_ci_high": 0.2402196197,
+          "val_lift": 31.0845070423,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": null,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "rank": 3,
+          "segment": "demo = 1",
+          "conditions": [
+            {
+              "feature": "demo",
+              "value": 1
+            }
+          ],
+          "K": 1,
+          "reward": 0.6748905966,
+          "train_n": 170,
+          "train_positives": 18,
+          "train_rate": 0.1058823529,
+          "train_ci_low": 0.0680306976,
+          "train_ci_high": 0.1611526509,
+          "train_lift": 24.1667342799,
+          "coverage": 0.025683638,
+          "val_n": 52,
+          "val_positives": 6,
+          "val_rate": 0.1153846154,
+          "val_ci_low": 0.0539689576,
+          "val_ci_high": 0.2297191889,
+          "val_lift": 25.4653846154,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": null,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "rank": 4,
+          "segment": "first_call = 1 AND outreach_depth = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 0
+            }
+          ],
+          "K": 2,
+          "reward": 0.6747419027,
+          "train_n": 75,
+          "train_positives": 12,
+          "train_rate": 0.16,
+          "train_ci_low": 0.0939642132,
+          "train_ci_high": 0.259169158,
+          "train_lift": 36.5186206897,
+          "coverage": 0.0113310168,
+          "val_n": 27,
+          "val_positives": 7,
+          "val_rate": 0.2592592593,
+          "val_ci_low": 0.1317020842,
+          "val_ci_high": 0.446789304,
+          "val_lift": 57.2185185185,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (27 rows)"
+          ]
+        },
+        {
+          "rank": 5,
+          "segment": "first_call = 1 AND is_inbound = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "is_inbound",
+              "value": 1
+            }
+          ],
+          "K": 2,
+          "reward": 0.6747419027,
+          "train_n": 75,
+          "train_positives": 12,
+          "train_rate": 0.16,
+          "train_ci_low": 0.0939642132,
+          "train_ci_high": 0.259169158,
+          "train_lift": 36.5186206897,
+          "coverage": 0.0113310168,
+          "val_n": 28,
+          "val_positives": 8,
+          "val_rate": 0.2857142857,
+          "val_ci_low": 0.1525381585,
+          "val_ci_high": 0.4705963574,
+          "val_lift": 63.0571428571,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 4.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (28 rows)",
+            "near-duplicate of #4"
+          ]
+        },
+        {
+          "rank": 6,
+          "segment": "first_call = 1 AND outreach_depth = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 1
+            }
+          ],
+          "K": 2,
+          "reward": 0.672340379,
+          "train_n": 54,
+          "train_positives": 8,
+          "train_rate": 0.1481481481,
+          "train_ci_low": 0.0770297131,
+          "train_ci_high": 0.2660036747,
+          "train_lift": 33.8135376756,
+          "coverage": 0.0081583321,
+          "val_n": 8,
+          "val_positives": 1,
+          "val_rate": 0.125,
+          "val_ci_low": 0.0224169089,
+          "val_ci_high": 0.4708948058,
+          "val_lift": 27.5875,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (8 rows)"
+          ]
+        },
+        {
+          "rank": 7,
+          "segment": "first_call = 1 AND outreach_depth = 0 AND is_inbound = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 0
+            },
+            {
+              "feature": "is_inbound",
+              "value": 1
+            }
+          ],
+          "K": 3,
+          "reward": 0.6697419027,
+          "train_n": 75,
+          "train_positives": 12,
+          "train_rate": 0.16,
+          "train_ci_low": 0.0939642132,
+          "train_ci_high": 0.259169158,
+          "train_lift": 36.5186206897,
+          "coverage": 0.0113310168,
+          "val_n": 27,
+          "val_positives": 7,
+          "val_rate": 0.2592592593,
+          "val_ci_low": 0.1317020842,
+          "val_ci_high": 0.446789304,
+          "val_lift": 57.2185185185,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 4.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (27 rows)",
+            "near-duplicate of #4"
+          ]
+        },
+        {
+          "rank": 8,
+          "segment": "first_call = 1 AND demo = 1 AND outreach_depth = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 0
+            }
+          ],
+          "K": 3,
+          "reward": 0.6686840206,
+          "train_n": 57,
+          "train_positives": 9,
+          "train_rate": 0.1578947368,
+          "train_ci_low": 0.0853569975,
+          "train_ci_high": 0.273634219,
+          "train_lift": 36.0381125227,
+          "coverage": 0.0086115727,
+          "val_n": 21,
+          "val_positives": 6,
+          "val_rate": 0.2857142857,
+          "val_ci_low": 0.1381367575,
+          "val_ci_high": 0.4995677382,
+          "val_lift": 63.0571428571,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 1.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (21 rows)",
+            "near-duplicate of #1"
+          ]
+        },
+        {
+          "rank": 9,
+          "segment": "first_call = 1 AND demo = 1 AND is_inbound = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 1
+            },
+            {
+              "feature": "is_inbound",
+              "value": 1
+            }
+          ],
+          "K": 3,
+          "reward": 0.6686840206,
+          "train_n": 57,
+          "train_positives": 9,
+          "train_rate": 0.1578947368,
+          "train_ci_low": 0.0853569975,
+          "train_ci_high": 0.273634219,
+          "train_lift": 36.0381125227,
+          "coverage": 0.0086115727,
+          "val_n": 21,
+          "val_positives": 6,
+          "val_rate": 0.2857142857,
+          "val_ci_low": 0.1381367575,
+          "val_ci_high": 0.4995677382,
+          "val_lift": 63.0571428571,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 1.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (21 rows)",
+            "near-duplicate of #1"
+          ]
+        },
+        {
+          "rank": 10,
+          "segment": "first_call = 1 AND outreach_depth = 1 AND is_inbound = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 1
+            },
+            {
+              "feature": "is_inbound",
+              "value": 0
+            }
+          ],
+          "K": 3,
+          "reward": 0.667340379,
+          "train_n": 54,
+          "train_positives": 8,
+          "train_rate": 0.1481481481,
+          "train_ci_low": 0.0770297131,
+          "train_ci_high": 0.2660036747,
+          "train_lift": 33.8135376756,
+          "coverage": 0.0081583321,
+          "val_n": 8,
+          "val_positives": 1,
+          "val_rate": 0.125,
+          "val_ci_low": 0.0224169089,
+          "val_ci_high": 0.4708948058,
+          "val_lift": 27.5875,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (8 rows)",
+            "near-duplicate of #6"
+          ]
+        },
+        {
+          "rank": 11,
+          "segment": "first_call = 1 AND is_inbound = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "is_inbound",
+              "value": 0
+            }
+          ],
+          "K": 2,
+          "reward": 0.6654603821,
+          "train_n": 194,
+          "train_positives": 17,
+          "train_rate": 0.087628866,
+          "train_ci_low": 0.0554297588,
+          "train_ci_high": 0.1358424509,
+          "train_lift": 20.0005332385,
+          "coverage": 0.0293095634,
+          "val_n": 43,
+          "val_positives": 2,
+          "val_rate": 0.0465116279,
+          "val_ci_low": 0.0128489903,
+          "val_ci_high": 0.1545577592,
+          "val_lift": 10.2651162791,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": null,
+          "confidence": "high",
+          "flags": []
+        },
+        {
+          "rank": 12,
+          "segment": "first_call = 1 AND outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 2,
+          "reward": 0.6558036363,
+          "train_n": 108,
+          "train_positives": 8,
+          "train_rate": 0.0740740741,
+          "train_ci_low": 0.0380097934,
+          "train_ci_high": 0.1393982551,
+          "train_lift": 16.9067688378,
+          "coverage": 0.0163166641,
+          "val_n": 27,
+          "val_positives": 1,
+          "val_rate": 0.037037037,
+          "val_ci_low": 0.0065679765,
+          "val_ci_high": 0.1828385393,
+          "val_lift": 8.1740740741,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": null,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (27 rows)"
+          ]
+        },
+        {
+          "rank": 13,
+          "segment": "first_call = 1 AND outreach_depth = 2 AND is_inbound = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            },
+            {
+              "feature": "is_inbound",
+              "value": 0
+            }
+          ],
+          "K": 3,
+          "reward": 0.6508036363,
+          "train_n": 108,
+          "train_positives": 8,
+          "train_rate": 0.0740740741,
+          "train_ci_low": 0.0380097934,
+          "train_ci_high": 0.1393982551,
+          "train_lift": 16.9067688378,
+          "coverage": 0.0163166641,
+          "val_n": 27,
+          "val_positives": 1,
+          "val_rate": 0.037037037,
+          "val_ci_low": 0.0065679765,
+          "val_ci_high": 0.1828385393,
+          "val_lift": 8.1740740741,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 12.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (27 rows)",
+            "near-duplicate of #12"
+          ]
+        },
+        {
+          "rank": 14,
+          "segment": "demo = 1 AND outreach_depth = 0",
+          "conditions": [
+            {
+              "feature": "demo",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 0
+            }
+          ],
+          "K": 2,
+          "reward": 0.6481612546,
+          "train_n": 154,
+          "train_positives": 9,
+          "train_rate": 0.0584415584,
+          "train_ci_low": 0.0310473278,
+          "train_ci_high": 0.1073293739,
+          "train_lift": 13.3387819077,
+          "coverage": 0.0232663544,
+          "val_n": 50,
+          "val_positives": 6,
+          "val_rate": 0.12,
+          "val_ci_low": 0.0561752371,
+          "val_ci_high": 0.2380507889,
+          "val_lift": 26.484,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": 3.0,
+          "confidence": "high",
+          "flags": [
+            "near-duplicate of #3"
+          ]
+        },
+        {
+          "rank": 15,
+          "segment": "demo = 1 AND is_inbound = 1",
+          "conditions": [
+            {
+              "feature": "demo",
+              "value": 1
+            },
+            {
+              "feature": "is_inbound",
+              "value": 1
+            }
+          ],
+          "K": 2,
+          "reward": 0.6479118161,
+          "train_n": 155,
+          "train_positives": 9,
+          "train_rate": 0.0580645161,
+          "train_ci_low": 0.0308450514,
+          "train_ci_high": 0.1066604887,
+          "train_lift": 13.2527252503,
+          "coverage": 0.0234174347,
+          "val_n": 50,
+          "val_positives": 6,
+          "val_rate": 0.12,
+          "val_ci_low": 0.0561752371,
+          "val_ci_high": 0.2380507889,
+          "val_lift": 26.484,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": 3.0,
+          "confidence": "high",
+          "flags": [
+            "near-duplicate of #3"
+          ]
+        },
+        {
+          "rank": 16,
+          "segment": "first_call = 1 AND demo = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 0
+            }
+          ],
+          "K": 2,
+          "reward": 0.6476107339,
+          "train_n": 199,
+          "train_positives": 11,
+          "train_rate": 0.0552763819,
+          "train_ci_low": 0.0311421347,
+          "train_ci_high": 0.0962557955,
+          "train_lift": 12.6163576503,
+          "coverage": 0.0300649645,
+          "val_n": 49,
+          "val_positives": 4,
+          "val_rate": 0.0816326531,
+          "val_ci_low": 0.0322022962,
+          "val_ci_high": 0.1918938704,
+          "val_lift": 18.0163265306,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": 11.0,
+          "confidence": "high",
+          "flags": [
+            "near-duplicate of #11"
+          ]
+        },
+        {
+          "rank": 17,
+          "segment": "demo = 1 AND outreach_depth = 0 AND is_inbound = 1",
+          "conditions": [
+            {
+              "feature": "demo",
+              "value": 1
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 0
+            },
+            {
+              "feature": "is_inbound",
+              "value": 1
+            }
+          ],
+          "K": 3,
+          "reward": 0.6431612546,
+          "train_n": 154,
+          "train_positives": 9,
+          "train_rate": 0.0584415584,
+          "train_ci_low": 0.0310473278,
+          "train_ci_high": 0.1073293739,
+          "train_lift": 13.3387819077,
+          "coverage": 0.0232663544,
+          "val_n": 50,
+          "val_positives": 6,
+          "val_rate": 0.12,
+          "val_ci_low": 0.0561752371,
+          "val_ci_high": 0.2380507889,
+          "val_lift": 26.484,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": 3.0,
+          "confidence": "high",
+          "flags": [
+            "near-duplicate of #3"
+          ]
+        },
+        {
+          "rank": 18,
+          "segment": "first_call = 1 AND demo = 0 AND outreach_depth = 2",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 0
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 2
+            }
+          ],
+          "K": 3,
+          "reward": 0.6395145502,
+          "train_n": 106,
+          "train_positives": 6,
+          "train_rate": 0.0566037736,
+          "train_ci_low": 0.0261972625,
+          "train_ci_high": 0.1180249629,
+          "train_lift": 12.9193233572,
+          "coverage": 0.0160145037,
+          "val_n": 26,
+          "val_positives": 1,
+          "val_rate": 0.0384615385,
+          "val_ci_low": 0.006821809,
+          "val_ci_high": 0.1889317699,
+          "val_lift": 8.4884615385,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 12.0,
+          "confidence": "untested",
+          "flags": [
+            "untestable on validation (26 rows)",
+            "near-duplicate of #12"
+          ]
+        },
+        {
+          "rank": 19,
+          "segment": "first_call = 1 AND demo = 0 AND is_inbound = 0",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 0
+            },
+            {
+              "feature": "is_inbound",
+              "value": 0
+            }
+          ],
+          "K": 3,
+          "reward": 0.6300724385,
+          "train_n": 181,
+          "train_positives": 8,
+          "train_rate": 0.044198895,
+          "train_ci_low": 0.0225635182,
+          "train_ci_high": 0.0847802832,
+          "train_lift": 10.0880167651,
+          "coverage": 0.0273455205,
+          "val_n": 42,
+          "val_positives": 2,
+          "val_rate": 0.0476190476,
+          "val_ci_low": 0.0131572486,
+          "val_ci_high": 0.1579013532,
+          "val_lift": 10.5095238095,
+          "train_significant": true,
+          "validation": "replicated",
+          "near_duplicate_of": 11.0,
+          "confidence": "high",
+          "flags": [
+            "near-duplicate of #11"
+          ]
+        },
+        {
+          "rank": 20,
+          "segment": "first_call = 1 AND demo = 0 AND outreach_depth = 1",
+          "conditions": [
+            {
+              "feature": "first_call",
+              "value": 1
+            },
+            {
+              "feature": "demo",
+              "value": 0
+            },
+            {
+              "feature": "outreach_depth",
+              "value": 1
+            }
+          ],
+          "K": 3,
+          "reward": 0.6217853918,
+          "train_n": 47,
+          "train_positives": 2,
+          "train_rate": 0.0425531915,
+          "train_ci_low": 0.0117480294,
+          "train_ci_high": 0.1424878719,
+          "train_lift": 9.7123991196,
+          "coverage": 0.0071007705,
+          "val_n": 8,
+          "val_positives": 1,
+          "val_rate": 0.125,
+          "val_ci_low": 0.0224169089,
+          "val_ci_high": 0.4708948058,
+          "val_lift": 27.5875,
+          "train_significant": true,
+          "validation": "untestable",
+          "near_duplicate_of": 6.0,
+          "confidence": "untested",
+          "flags": [
+            "small segment (<50 train rows)",
+            "untestable on validation (8 rows)",
+            "near-duplicate of #6"
+          ]
+        }
+      ],
+      "shortlist_ranks": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  }
+}
