@@ -1,0 +1,6 @@
+# The app reads confidential CRM data: serve it to this machine only.
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

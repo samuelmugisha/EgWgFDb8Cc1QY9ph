@@ -23,3 +23,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+
+# ── App: local run history and logs ──
+app/.runs/

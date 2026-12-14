@@ -17,6 +17,17 @@ Place the authorised export at `./SalesCRM.xlsx`. Step 01 snapshots it read-only
 
 > The DQN is implemented in NumPy (`src/sales_reinforcer/rl/nn.py`) because PyTorch has no build for Python 3.13 on Intel macOS. It has the same architecture and settings as the methodology, and its gradients are verified in the tests.
 
+## Interface
+
+A local Streamlit app runs the pipeline from the browser. Run each step with a button and watch its log, then browse the results. They include the audit, the splits, the baselines, a step-through of an MDP episode, a reward explorer, agent learning curves, the frozen segments and the test verdicts.
+
+```bash
+.venv/bin/pip install -r app/requirements.txt
+.venv/bin/streamlit run app/streamlit_app.py
+```
+
+It runs on this machine only and reads the confidential data directly. Steps that rewrite frozen artefacts (06–08) ask for confirmation first. Run history is kept in `app/.runs/` (git-ignored).
+
 ## Pipeline
 
 | Step | Command | Notebook / report |

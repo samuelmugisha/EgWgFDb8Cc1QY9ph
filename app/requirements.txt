@@ -1,0 +1,2 @@
+# Pipeline control room (app/streamlit_app.py). Install: .venv/bin/pip install -r app/requirements.txt
+streamlit==1.68.0
