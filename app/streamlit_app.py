@@ -19,8 +19,10 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pipeline as pl  # noqa: E402
+import viewer as vw  # noqa: E402
 
 ROOT = pl.ROOT
+VIEWER = vw.VIEWER   # read-only, aggregate-data deployment (SR_VIEWER=1)
 sys.path.insert(0, str(ROOT / "src"))
 
 st.set_page_config(page_title="Sales Reinforcer", page_icon="🧭", layout="wide")
@@ -86,7 +88,8 @@ def goto(page: str):
 
 with st.sidebar:
     st.title("Sales Reinforcer")
-    st.caption("Pipeline control room · local, confidential data")
+    st.caption("Read-only results viewer · aggregate data only" if VIEWER
+               else "Pipeline control room · local, confidential data")
     for p in PAGES:
         sid = p[:2]
         icon = ""
@@ -108,8 +111,13 @@ with st.sidebar:
 
 def overview():
     st.header("From a raw CRM export to a held-out verdict")
-    st.write("Each step runs the project's own script or notebook, writes its outputs, and feeds the next. "
-             "Pick a step to run it or to browse its results.")
+    if VIEWER:
+        st.info("Read-only viewer of the project's results. It holds aggregate outputs only: no prospect rows, "
+                "and the pipeline can't be re-run here. Segments with fewer than 20 training rows are suppressed.")
+        st.write("Each step feeds the next. Pick a step to browse what it produced.")
+    else:
+        st.write("Each step runs the project's own script or notebook, writes its outputs, and feeds the next. "
+                 "Pick a step to run it or to browse its results.")
     summ = jread("reports/dashboard/sales_reinforcer_summary.json")
     if summ:
         h = summ["headline"]
@@ -128,8 +136,8 @@ def overview():
         rows.append({"Step": f"{s.id} · {s.name}", "Answers": s.question,
                      "Status": "done" if stt["done"] else ("blocked" if stt["missing_inputs"] else "not run"),
                      "Outputs updated": stt["updated"].strftime("%Y-%m-%d %H:%M") if stt["updated"] else "–",
-                     "Last run here": (("✔ " if lr["ok"] else "✘ ") + lr["at"].replace("T", " ")) if lr else "–",
-                     "Takes": s.minutes})
+                     **({} if VIEWER else {"Last run here": (("✔ " if lr["ok"] else "✘ ") + lr["at"].replace("T", " ")) if lr else "–",
+                                           "Takes": s.minutes})})
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
     cols = st.columns(len(pl.STEPS))
@@ -255,14 +263,34 @@ def results_05():
         st.markdown(md) if md else missing("reports/rl/mdp_specification.md")
 
 
+def train_matrix(wfname):
+    """Training-split segment counts: from the processed data, or the viewer's aggregate counts."""
+    if VIEWER:
+        return vw.load_counts(wfname)
+    from sales_reinforcer.rl.envs import segment_data
+    return segment_data(wfname, "train")
+
+
+def segment_env(wfname):
+    """The project's real SegmentSearchEnv over the training split (row-level or aggregate counts)."""
+    from sales_reinforcer.rl import load_rl_config
+    from sales_reinforcer.rl.envs import SegmentSearchEnv, make_segment_env, workflow_reward
+    if not VIEWER:
+        return make_segment_env(wfname)
+    cfg = load_rl_config()
+    e = cfg["segment_env"]
+    return SegmentSearchEnv(train_matrix(wfname), workflow_reward(wfname, cfg), max_conditions=e["max_conditions"],
+                            max_steps=e["max_steps"], min_conditions_to_stop=e["min_conditions_to_stop"],
+                            reward_mode=e["reward_mode"], invalid_action=e["invalid_action"])
+
+
 def episode_demo():
-    if not (ROOT / "data/processed/MANIFEST.json").exists():
+    if not VIEWER and not (ROOT / "data/processed/MANIFEST.json").exists():
         return missing("data/processed/MANIFEST.json")
-    from sales_reinforcer.rl.envs import make_segment_env
     wfname = st.radio("Workflow", ["targeting", "activity"], horizontal=True, key="ep-wf")
     key = f"env-{wfname}"
     if key not in st.session_state or st.button("Reset episode"):
-        env = make_segment_env(wfname)
+        env = segment_env(wfname)
         env.reset(seed=0)
         st.session_state[key] = {"env": env, "log": [], "done": False}
     S = st.session_state[key]
@@ -272,7 +300,10 @@ def episode_demo():
              f"{env.max_steps} steps · reward: `{env.reward_fn.conversion_scale}` C, min support {env.reward_fn.min_support}")
     st.markdown("**Current segment:** " + (" AND ".join(env.item_label(i) for i in sel) or "∅ (empty)")
                 + f" · step {env._steps}/{env.max_steps}")
-    if sel:
+    if sel and env.subset_info(sel)["size"] < 0:
+        st.warning(f"Fewer than {vw.SMALL_CELL} training rows: counts suppressed in this viewer, and the segment is "
+                   "infeasible under every reward used here (stopping now pays −1).")
+    elif sel:
         info = env.subset_info(sel)
         c = st.columns(4)
         c[0].metric("Training rows", f"{info['size']:,}")
@@ -327,10 +358,9 @@ def results_06():
 
 
 def reward_explorer(cfg):
-    if not (ROOT / "data/processed/MANIFEST.json").exists():
+    if not VIEWER and not (ROOT / "data/processed/MANIFEST.json").exists():
         return missing("data/processed/MANIFEST.json")
     from sales_reinforcer.rl.conditions import enumerate_segments
-    from sales_reinforcer.rl.envs import segment_data
     from sales_reinforcer.rl.rewards import SegmentReward
 
     st.write("Score every segment on the **training** data under a reward you choose. The frozen reward from "
@@ -342,11 +372,13 @@ def reward_explorer(cfg):
     wc = c[1].slider("w_C (w_V = 1 − w_C)", 0.5, 0.9, float(frozen.get("w_conversion", 0.7)), 0.05, key=f"rx-w-{wfname}")
     ms = c[2].select_slider("Min support", [20, 30, 50, 100, 200], int(frozen.get("min_support", 50)), key=f"rx-m-{wfname}")
     wk = c[3].select_slider("w_K", [0.0, 0.005, 0.02, 0.05], float(frozen.get("w_complexity", 0.005)), key=f"rx-k-{wfname}")
-    data = segment_data(wfname, "train")
+    data = train_matrix(wfname)
     r = SegmentReward(w_conversion=wc, w_coverage=round(1 - wc, 10), w_complexity=wk, min_support=ms, conversion_scale=scale)
     rows = []
     for s in enumerate_segments(data.conditions, 3):
         size, pos = data.counts(s)
+        if size < 0:          # suppressed small cell (viewer): infeasible at every support offered
+            continue
         comp = r.components(size, pos, len(s), data.n, data.base_rate)
         if comp["feasible"]:
             rows.append({"segment": " AND ".join(data.conditions[i].label for i in s), "reward": comp["reward"],
@@ -467,17 +499,18 @@ def step_page(step: pl.Step):
     st.write(step.question)
     st.caption(("✅ outputs present" if stt["done"] else "⬜ not run yet")
                + (f" · updated {stt['updated']:%Y-%m-%d %H:%M}" if stt["updated"] else ""))
-    names = ["Results", "Run"] + (["Notebook report"] if step.report_html else [])
-    tabs = st.tabs(names)
-    with tabs[0]:
+    names = ["Results"] + ([] if VIEWER else ["Run"]) + (["Notebook report"] if step.report_html else [])
+    tabs = dict(zip(names, st.tabs(names)))
+    with tabs["Results"]:
         if step.id in RESULTS:
             RESULTS[step.id]()
         else:
             st.write("This step's output is its notebook report: see the *Notebook report* tab.")
-    with tabs[1]:
-        run_panel(step)
+    if not VIEWER:
+        with tabs["Run"]:
+            run_panel(step)
     if step.report_html:
-        with tabs[2]:
+        with tabs["Notebook report"]:
             if (ROOT / step.report_html).exists():
                 st.caption(f"`{step.report_html}`, the project's executed notebook")
                 st.iframe(ROOT / step.report_html, height=900)

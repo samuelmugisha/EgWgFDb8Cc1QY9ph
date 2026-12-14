@@ -26,3 +26,6 @@ __pycache__/
 
 # ── App: local run history and logs ──
 app/.runs/
+
+# ── Built Hugging Face Space (app/build_space.py) ──
+dist/

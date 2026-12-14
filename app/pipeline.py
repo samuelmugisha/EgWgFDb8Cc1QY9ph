@@ -114,12 +114,20 @@ def _exists(spec: str) -> bool:
     return any((ROOT / p).exists() for p in spec.split("|"))
 
 
+def _viewer() -> bool:
+    import os
+    return os.environ.get("SR_VIEWER") == "1"
+
+
 def status(step: Step) -> dict:
-    present = [p for p in step.outputs if (ROOT / p).exists()]
+    outputs = step.outputs
+    if _viewer():   # the viewer ships aggregate outputs only (no data/ files except the processed manifest)
+        outputs = tuple(p for p in outputs if not p.startswith("data/")) or ("data/processed/MANIFEST.json",)
+    present = [p for p in outputs if (ROOT / p).exists()]
     mtimes = [(ROOT / p).stat().st_mtime for p in present]
-    missing_inputs = [n.split("|")[-1] for n in step.needs if not _exists(n)]
+    missing_inputs = [] if _viewer() else [n.split("|")[-1] for n in step.needs if not _exists(n)]
     return {
-        "done": len(present) == len(step.outputs),
+        "done": len(present) == len(outputs),
         "updated": datetime.fromtimestamp(max(mtimes)) if mtimes else None,
         "missing_inputs": missing_inputs,
         "last_run": last_run(step.id),

@@ -28,6 +28,15 @@ A local Streamlit app runs the pipeline from the browser. Run each step with a b
 
 It runs on this machine only and reads the confidential data directly. Steps that rewrite frozen artefacts (06–08) ask for confirmation first. Run history is kept in `app/.runs/` (git-ignored).
 
+**Public results viewer.** `app/build_space.py` builds a read-only Hugging Face Space in `dist/hf_space/` (git-ignored). It runs the app with `SR_VIEWER=1`: aggregate outputs only, no Run buttons, and precomputed segment counts with cells under 20 rows suppressed. Prospect tables, record IDs and raw free-text values are removed from the reports, and the build fails if a final privacy scan finds any. Then upload it:
+
+```bash
+.venv/bin/python app/build_space.py
+.venv/bin/hf auth login
+.venv/bin/hf repo create sales-reinforcer --repo-type space --space_sdk docker
+.venv/bin/hf upload <user>/sales-reinforcer dist/hf_space . --repo-type space
+```
+
 ## Pipeline
 
 | Step | Command | Notebook / report |
