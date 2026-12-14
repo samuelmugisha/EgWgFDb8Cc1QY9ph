@@ -23,3 +23,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+
+# ── Course: learners' working copies (may contain confidential outputs) ──
+course/work/
