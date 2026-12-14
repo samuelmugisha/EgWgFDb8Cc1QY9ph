@@ -30,7 +30,7 @@ any agent is trained**. That's the step most RL projects skip.
 
 ### 1. The reward
 
-$$R = w_C\,C + w_V\,V - w_K\,K \quad\text{if } K \ge 1 \text{ and size} \ge \text{min support, else } -1$$
+**R = w<sub>C</sub>·C + w<sub>V</sub>·V − w<sub>K</sub>·K** if K ≥ 1 and size ≥ min support; otherwise R = −1.
 
 C = conversion, V = coverage (share of prospects), K = number of conditions. Two variants of C:
 

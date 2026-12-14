@@ -12,6 +12,7 @@ Usage:  .venv/bin/python course/tools/build_site.py
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -23,6 +24,23 @@ from sales_reinforcer.rl.conditions import enumerate_segments  # noqa: E402
 from sales_reinforcer.rl.envs import segment_data  # noqa: E402
 
 MIN_ROWS = 20   # segments smaller than this are infeasible at every support level the page offers anyway
+
+
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
+def page_markdown(md: str) -> str:
+    """Module guide for the single-page site: links to other modules become in-page links (#module-NN);
+    links into the repository become plain text, since the page can't open repository files."""
+    def repl(m):
+        text, href = m.group(1), m.group(2)
+        if href.startswith(("http://", "https://", "#")):
+            return m.group(0)
+        mod = re.match(r"(?:\.\./modules/|\./)?(\d\d)_[\w]+\.md(#.*)?$", href)
+        if mod:
+            return f"[{text}](#module-{mod.group(1)})"
+        return text
+    return LINK.sub(repl, md)
 
 
 def main():
@@ -44,8 +62,8 @@ def main():
         {"label": "Activity: a second outreach message", "note": "outreach_depth = 2. Replicated in every period. Still an association.",
          "rungs": rungs("activity", "outreach_depth = 2")},
     ]
-    files = {p.name[:2]: p.stem[3:] for p in (COURSE / "modules").glob("[0-9][0-9]_*.md")}
-    payload = {"N": data.n, "p0": data.base_rate, "segs": segs, "rep": rep, "files": files}
+    modules = {p.name[:2]: page_markdown(p.read_text()) for p in sorted((COURSE / "modules").glob("[0-9][0-9]_*.md"))}
+    payload = {"N": data.n, "p0": data.base_rate, "segs": segs, "rep": rep, "modules": modules}
 
     html = (COURSE / "tools" / "site_template.html").read_text()
     assert "/*DATA*/null" in html
