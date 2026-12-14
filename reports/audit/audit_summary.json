@@ -534,7 +534,7 @@
   },
   "import": {
     "available": true,
-    "db": "tawala.sqlite",
+    "db": "dashboard.sqlite",
     "dbRows": 11032,
     "rawRows": 11032,
     "subscribedDb": 48,

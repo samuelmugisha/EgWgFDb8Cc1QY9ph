@@ -1,0 +1,539 @@
+{
+  "schema": "sales-reinforcer-summary/1",
+  "generated_at": "2026-11-30T15:06:06+00:00",
+  "source": {
+    "repo": "samuelmugisha/EgWgFDb8Cc1QY9ph",
+    "commit": "a39496d",
+    "frozen_at": "2026-11-30T14:20:59+00:00",
+    "evaluated_at": "2026-11-30T14:30:00+00:00"
+  },
+  "test_period": {
+    "n": 1615,
+    "positives": 31,
+    "base_rate": 0.019195046439628483,
+    "first_contact_from": "2021-05-24",
+    "first_contact_to": "2021-10-30",
+    "usa_share": 0.7981424148606812
+  },
+  "headline": {
+    "targeting": "not_supported",
+    "activity": "replicated",
+    "subscription_activity": "replicated",
+    "rl_vs_simpler_search": "no_improvement",
+    "summary": "No pre-contact targeting segment replicated on later prospects; the RL-found shortlist performed at chance. A second outreach message (≈4.8× first-call lift on test) and first call + demo for subscription replicated across train, validation and test. RL did not improve on exhaustive or greedy search."
+  },
+  "workflows": {
+    "targeting": {
+      "outcome": "first call within 180 days (outreach prospects)",
+      "verdict_counts": {
+        "untestable": 15,
+        "consistent (CI includes base)": 2,
+        "failed": 2,
+        "confirmed": 1
+      },
+      "segments": [
+        {
+          "rank": 1,
+          "segment": "country = India",
+          "shortlisted": true,
+          "train": {
+            "n": 41,
+            "positives": 12,
+            "rate": 0.2926829268,
+            "lift": 6.8339362819
+          },
+          "validation": {
+            "n": 0,
+            "positives": 0,
+            "lift": null
+          },
+          "test": {
+            "n": 12,
+            "positives": 0,
+            "lift": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007575
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": 0.0156808534
+        },
+        {
+          "rank": 2,
+          "segment": "country = United Arab Emirates AND education = Unknown",
+          "shortlisted": true,
+          "train": {
+            "n": 31,
+            "positives": 4,
+            "rate": 0.1290322581,
+            "lift": 3.0128106189
+          },
+          "validation": {
+            "n": 0,
+            "positives": 0,
+            "lift": null
+          },
+          "test": {
+            "n": 20,
+            "positives": 1,
+            "lift": 2.6048387097,
+            "ci_low": 0.0088812194,
+            "ci_high": 0.2361358935
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": 0.2500698996
+        },
+        {
+          "rank": 3,
+          "segment": "country = United Arab Emirates",
+          "shortlisted": false,
+          "train": {
+            "n": 35,
+            "positives": 4,
+            "rate": 0.1142857143,
+            "lift": 2.6684894053
+          },
+          "validation": {
+            "n": 3,
+            "positives": 0,
+            "lift": 0.0
+          },
+          "test": {
+            "n": 20,
+            "positives": 1,
+            "lift": 2.6048387097,
+            "ci_low": 0.0088812194,
+            "ci_high": 0.2361358935
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": 0.3161071175
+        },
+        {
+          "rank": 4,
+          "segment": "country = South Africa AND education = B12",
+          "shortlisted": true,
+          "train": {
+            "n": 89,
+            "positives": 10,
+            "rate": 0.1123595506,
+            "lift": 2.6235148648
+          },
+          "validation": {
+            "n": 0,
+            "positives": 0,
+            "lift": null
+          },
+          "test": {
+            "n": 0,
+            "positives": 0,
+            "lift": null,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": null
+        },
+        {
+          "rank": 5,
+          "segment": "country = South Africa",
+          "shortlisted": false,
+          "train": {
+            "n": 93,
+            "positives": 10,
+            "rate": 0.1075268817,
+            "lift": 2.5106755158
+          },
+          "validation": {
+            "n": 1,
+            "positives": 0,
+            "lift": 0.0
+          },
+          "test": {
+            "n": 0,
+            "positives": 0,
+            "lift": null,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": null
+        },
+        {
+          "rank": 6,
+          "segment": "education = B12",
+          "shortlisted": false,
+          "train": {
+            "n": 93,
+            "positives": 10,
+            "rate": 0.1075268817,
+            "lift": 2.5106755158
+          },
+          "validation": {
+            "n": 0,
+            "positives": 0,
+            "lift": null
+          },
+          "test": {
+            "n": 0,
+            "positives": 0,
+            "lift": null,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": null
+        },
+        {
+          "rank": 7,
+          "segment": "education = B15",
+          "shortlisted": true,
+          "train": {
+            "n": 87,
+            "positives": 9,
+            "rate": 0.1034482759,
+            "lift": 2.4154429962
+          },
+          "validation": {
+            "n": 0,
+            "positives": 0,
+            "lift": null
+          },
+          "test": {
+            "n": 0,
+            "positives": 0,
+            "lift": null,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": null
+        },
+        {
+          "rank": 8,
+          "segment": "country = Saudi Arabia AND education = B11",
+          "shortlisted": false,
+          "train": {
+            "n": 53,
+            "positives": 5,
+            "rate": 0.0943396226,
+            "lift": 2.2027624808
+          },
+          "validation": {
+            "n": 7,
+            "positives": 1,
+            "lift": 5.5816326531
+          },
+          "test": {
+            "n": 0,
+            "positives": 0,
+            "lift": null,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "verdict": "untestable",
+          "p_if_train_rate_held": null
+        }
+      ],
+      "forward_test_markets": [
+        "India",
+        "South Africa",
+        "United Arab Emirates",
+        "Saudi Arabia"
+      ]
+    },
+    "activity": {
+      "outcome": "first call within 180 days (outreach prospects)",
+      "verdict_counts": {
+        "confirmed": 3,
+        "untestable": 15,
+        "consistent (CI includes base)": 1,
+        "failed": 1
+      },
+      "segments": [
+        {
+          "rank": 1,
+          "segment": "outreach_depth = 2",
+          "shortlisted": true,
+          "train": {
+            "n": 366,
+            "positives": 134,
+            "rate": 0.3661202186,
+            "lift": 8.5486443381
+          },
+          "validation": {
+            "n": 100,
+            "positives": 19,
+            "lift": 7.4235714286
+          },
+          "test": {
+            "n": 140,
+            "positives": 13,
+            "lift": 4.8375576037,
+            "ci_low": 0.0550696479,
+            "ci_high": 0.1523918932
+          },
+          "verdict": "confirmed",
+          "p_if_train_rate_held": 0.0
+        },
+        {
+          "rank": 2,
+          "segment": "education = Unknown AND outreach_depth = 2",
+          "shortlisted": true,
+          "train": {
+            "n": 52,
+            "positives": 27,
+            "rate": 0.5192307692,
+            "lift": 12.1236658079
+          },
+          "validation": {
+            "n": 1,
+            "positives": 0,
+            "lift": 0.0
+          },
+          "test": {
+            "n": 92,
+            "positives": 5,
+            "lift": 2.8313464236,
+            "ci_low": 0.0234347184,
+            "ci_high": 0.1209869107
+          },
+          "verdict": "confirmed",
+          "p_if_train_rate_held": 4.171124223e-22
+        },
+        {
+          "rank": 4,
+          "segment": "country = USA AND outreach_depth = 2",
+          "shortlisted": true,
+          "train": {
+            "n": 176,
+            "positives": 52,
+            "rate": 0.2954545455,
+            "lift": 6.8986515876
+          },
+          "validation": {
+            "n": 67,
+            "positives": 13,
+            "lift": 7.5810234542
+          },
+          "test": {
+            "n": 84,
+            "positives": 9,
+            "lift": 5.581797235,
+            "ci_low": 0.0573995632,
+            "ci_high": 0.1912480024
+          },
+          "verdict": "confirmed",
+          "p_if_train_rate_held": 3.39217e-05
+        }
+      ]
+    },
+    "subscription_activity": {
+      "outcome": "subscribed (all prospects, incl. likely inbound)",
+      "verdict_counts": {
+        "untestable": 9,
+        "confirmed": 9,
+        "consistent (CI includes base)": 2
+      },
+      "segments": [
+        {
+          "rank": 2,
+          "segment": "first_call = 1",
+          "shortlisted": true,
+          "train": {
+            "n": 269,
+            "positives": 29,
+            "rate": 0.1078066914,
+            "lift": 24.6059479554
+          },
+          "validation": {
+            "n": 71,
+            "positives": 10,
+            "lift": 31.0845070423
+          },
+          "test": {
+            "n": 101,
+            "positives": 9,
+            "lift": 21.8415841584,
+            "ci_low": 0.0475886984,
+            "ci_high": 0.1607408197
+          },
+          "verdict": "confirmed",
+          "p_if_train_rate_held": 0.3407023324
+        },
+        {
+          "rank": 3,
+          "segment": "demo = 1",
+          "shortlisted": true,
+          "train": {
+            "n": 170,
+            "positives": 18,
+            "rate": 0.1058823529,
+            "lift": 24.1667342799
+          },
+          "validation": {
+            "n": 52,
+            "positives": 6,
+            "lift": 25.4653846154
+          },
+          "test": {
+            "n": 61,
+            "positives": 8,
+            "lift": 32.14571949,
+            "ci_low": 0.0679799615,
+            "ci_high": 0.2380211243
+          },
+          "verdict": "confirmed",
+          "p_if_train_rate_held": 0.806943474
+        },
+        {
+          "rank": 11,
+          "segment": "first_call = 1 AND is_inbound = 0",
+          "shortlisted": false,
+          "train": {
+            "n": 194,
+            "positives": 17,
+            "rate": 0.087628866,
+            "lift": 20.0005332385
+          },
+          "validation": {
+            "n": 43,
+            "positives": 2,
+            "lift": 10.2651162791
+          },
+          "test": {
+            "n": 76,
+            "positives": 3,
+            "lift": 9.6754385965,
+            "ci_low": 0.0135143901,
+            "ci_high": 0.1097496727
+          },
+          "verdict": "confirmed",
+          "p_if_train_rate_held": 0.0910430312
+        }
+      ]
+    }
+  },
+  "equal_budget_10pct": [
+    {
+      "method": "targeting rule: shortlist",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 3.4636765635,
+      "ci_low": 1.8616820926,
+      "ci_high": 6.1235098488,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting rule: full frozen ranking",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 3.8987993139,
+      "ci_low": 1.767123664,
+      "ci_high": 6.743889029,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "activity rule: full frozen ranking (diagnostic)",
+      "feature_set": "targeting+activity",
+      "contacts": 162,
+      "expected_first_calls": 13.378585086,
+      "ci_low": 6.5490644866,
+      "ci_high": 20.6199669584,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting · prior",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 3.1095975232,
+      "ci_low": 2.106501548,
+      "ci_high": 4.213003096,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting · segment_rate",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 8.6268656716,
+      "ci_low": 3.9463781412,
+      "ci_high": 14.0087427827,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting · logistic_regression",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 9.1940298507,
+      "ci_low": 4.2795260721,
+      "ci_high": 14.9857555556,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting · random_forest",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 9.6417910448,
+      "ci_low": 4.5955133442,
+      "ci_high": 15.7151785714,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting · catboost",
+      "feature_set": "targeting",
+      "contacts": 162,
+      "expected_first_calls": 8.7014925373,
+      "ci_low": 3.79953125,
+      "ci_high": 14.4732545045,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting+activity · logistic_regression (diagnostic)",
+      "feature_set": "targeting+activity",
+      "contacts": 162,
+      "expected_first_calls": 16.0,
+      "ci_low": 9.9479166667,
+      "ci_high": 24.9093023256,
+      "at_random": 3.1095975232
+    },
+    {
+      "method": "targeting+activity · random_forest (diagnostic)",
+      "feature_set": "targeting+activity",
+      "contacts": 162,
+      "expected_first_calls": 19.8571428571,
+      "ci_low": 12.0,
+      "ci_high": 29.0,
+      "at_random": 3.1095975232
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Do not deploy an automated targeting rule",
+      "detail": "No country/education segment replicated on later prospects; the models' apparent edge came from missing-data patterns. Keep market choice a business decision."
+    },
+    {
+      "title": "Run a small randomised forward test for untested markets",
+      "detail": "India, South Africa, UAE and Saudi Arabia looked strong in 2020–early 2021 but were barely contacted afterwards; India's 0/12 on test already argues against it."
+    },
+    {
+      "title": "Test the second-message effect properly",
+      "detail": "Log message and call timestamps, then randomise a second message to non-responders — the strongest, most consistent association (≈4.8× first-call lift on test)."
+    },
+    {
+      "title": "Treat call and demo capacity as the subscription bottleneck",
+      "detail": "Every test-period subscriber had a first call and 8 of 9 a demo."
+    },
+    {
+      "title": "Fix data capture before the next analysis",
+      "detail": "Record status and first-contact date for every prospect; keep missing country/education as missing; resolve the open audit questions."
+    },
+    {
+      "title": "Investigate the overall decline",
+      "detail": "First-call rate fell from ≈9% (late 2020) to ≈1% (late 2021) — larger than any segment effect."
+    }
+  ],
+  "limitations": [
+    "Associations only — no finding establishes that an action causes a call or subscription.",
+    "Small test counts (31 first calls, 9 subscribers): wide intervals.",
+    "Test period is 80% USA; markets not contacted after early 2021 cannot be evaluated.",
+    "Several data decisions are provisional pending business answers (inbound definition, 180-day window, country mapping)."
+  ]
+}

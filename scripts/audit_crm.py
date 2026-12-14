@@ -8,11 +8,11 @@ immutable checksummed copy, and writes:
   reports/audit/data_dictionary.csv  one row per column
   reports/audit/audit_summary.json   machine-readable findings
 
-Optionally cross-checks the dashboard import (tawala.sqlite) against the raw file.
+Optionally cross-checks the dashboard import (dashboard SQLite) against the raw file.
 
 Usage:
   python scripts/audit_crm.py [--input SalesCRM.xlsx] [--out reports/audit]
-                             [--raw-dir data/raw] [--db path/to/tawala.sqlite]
+                             [--raw-dir data/raw] [--db path/to/dashboard.sqlite]
 """
 
 from __future__ import annotations
@@ -553,7 +553,7 @@ def render_report(s) -> str:
     L.append("")
 
     if imp.get("available"):
-        L.append("## 9. Dashboard import check (`tawala.sqlite`)\n")
+        L.append("## 9. Dashboard import check\n")
         L.append(md_table(["Quantity", "Dashboard", "Raw file"], [
             ["Rows", imp["dbRows"], imp["rawRows"]],
             ["Subscribed", imp["subscribedDb"], f'{imp["subscribedRawValid"]} dated (+ placeholder → {imp["subscribedExpected"]})'],
@@ -581,7 +581,7 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "reports" / "audit"))
     ap.add_argument("--raw-dir", default=str(ROOT / "data" / "raw"))
     ap.add_argument("--db", default=None,
-                    help="optional: Tawala dashboard SQLite to cross-check the dashboard import (§9)")
+                    help="optional: dashboard SQLite to cross-check the dashboard import (§9)")
     args = ap.parse_args()
 
     if args.input is None:

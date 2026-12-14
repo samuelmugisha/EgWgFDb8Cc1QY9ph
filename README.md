@@ -61,6 +61,6 @@ data/, models/  git-ignored (confidential)
 - **Test split read in one place.** `src/sales_reinforcer/evaluation.py` reads the test split only after verifying the checksums of the Step 08 freeze. A changed freeze is refused.
 - **Pending decisions.** Several choices remain provisional until the business answers the questions in `reports/audit/data_audit.md` §10: the placeholder subscriber, the inbound definition, the 180-day window and the country mapping.
 
-## Relationship to Tawala
+## Relationship to the dashboard
 
-The Tawala marketing dashboard (`samuelmugisha/tawala`) should only display the **aggregate results** of this pipeline. It does not run this analysis and does not hold the CRM data.
+The marketing dashboard should only display the **aggregate results** of this pipeline. It does not run this analysis and does not hold the CRM data.

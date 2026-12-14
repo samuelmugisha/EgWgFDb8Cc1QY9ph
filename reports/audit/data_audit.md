@@ -191,7 +191,7 @@ The file has no person-level identifier (name, email), so true duplicate prospec
 | `Korea` | 1 | → South Korea |
 | `Vietnamese` | 1 | → Vietnam |
 
-## 9. Dashboard import check (`tawala.sqlite`)
+## 9. Dashboard import check
 
 | Quantity | Dashboard | Raw file |
 |---|---|---|
